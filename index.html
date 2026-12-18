@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WindRun V0.6 — bulletin Saint-Leu</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --fg: #1b2430; --card-bg: #ffffff; --muted: #5b6774;
+    --wind: #2f7fd1; --gust: #d1472f; --rain: #1f9fd8; --cloud-low: #8a95a3;
+    --cloud-mid: #aeb7c2; --cloud-high: #d7dce2; --accent: #1b6ec2;
+    --chip-ok-bg: #e4f6ea; --chip-ok-fg: #1f7a3d;
+    --chip-warn-bg: #fdf0e3; --chip-warn-fg: #9a5a10;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151c; --fg: #e8edf3; --card-bg: #19212b; --muted: #93a0ad;
+      --wind: #6fb3f0; --gust: #f08a6f; --rain: #6fd0f0; --cloud-low: #58636f;
+      --cloud-mid: #76828f; --cloud-high: #96a1ad; --accent: #6fb3f0;
+      --chip-ok-bg: #16331f; --chip-ok-fg: #7fe0a0;
+      --chip-warn-bg: #3a2a12; --chip-warn-fg: #f0b870;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151c; --fg: #e8edf3; --card-bg: #19212b; --muted: #93a0ad;
+    --wind: #6fb3f0; --gust: #f08a6f; --rain: #6fd0f0; --cloud-low: #58636f;
+    --cloud-mid: #76828f; --cloud-high: #96a1ad; --accent: #6fb3f0;
+    --chip-ok-bg: #16331f; --chip-ok-fg: #7fe0a0;
+    --chip-warn-bg: #3a2a12; --chip-warn-fg: #f0b870;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px));
+  }
+  header h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  header .sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 4px; }
+  .warning-box {
+    background: var(--chip-warn-bg); color: var(--chip-warn-fg);
+    border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; margin: 12px 0 20px;
+  }
+  .site-card {
+    background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .site-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .chips { margin-bottom: 8px; }
+  .chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.72rem; font-weight: 600; }
+  .chip-ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
+  .chip-warn { background: var(--chip-warn-bg); color: var(--chip-warn-fg); }
+  .meta { color: var(--muted); font-size: 0.74rem; line-height: 1.4; margin: 0 0 12px; }
+  .hour-row { border-top: 1px solid rgba(128,128,128,0.18); padding: 10px 0; }
+  .hour-row:first-child { border-top: none; }
+  .hour-label { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .wind-cell { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .arrow { display: inline-block; font-size: 1.1rem; color: var(--accent); transition: none; }
+  .wind-value { font-weight: 700; }
+  .dir-value { color: var(--muted); font-size: 0.8rem; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 0.72rem; }
+  .bar-tag { width: 92px; flex: 0 0 auto; color: var(--muted); }
+  .bar-track { flex: 1; min-width: 0; background: rgba(128,128,128,0.15); border-radius: 6px; height: 14px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  .bar-label { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; }
+  .bar-na { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .warn { color: #c97b1f; cursor: help; }
+  .vp-title { font-size: 0.85rem; margin: 14px 0 8px; color: var(--muted); }
+  .vp-table { display: flex; flex-direction: column; gap: 6px; }
+  .vp-row { display: flex; align-items: center; gap: 8px; }
+  .vp-hour { width: 40px; flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; }
+  .vp-cells { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .vp-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: rgba(128,128,128,0.10); border-radius: 8px; padding: 4px 8px; min-width: 56px;
+  }
+  .vp-alt { font-size: 0.62rem; color: var(--muted); }
+  .vp-arrow { font-size: 0.9rem; }
+  .vp-val { font-size: 0.68rem; font-weight: 700; }
+  .vp-na { font-size: 0.72rem; color: var(--muted); }
+  .obs-card {
+    background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 20px;
+    border: 1px solid var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .obs-card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  .obs-tag { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+  .obs-row {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 0; border-top: 1px solid rgba(128,128,128,0.15);
+  }
+  .obs-row:first-of-type { border-top: none; }
+  .obs-label { font-weight: 700; font-size: 0.85rem; }
+  .obs-value { font-size: 0.9rem; }
+  .obs-meta { font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+  .obs-na { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+  .section-title { font-size: 1rem; margin: 4px 0 12px; }
+  .lola-card { border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: var(--card-bg, transparent); }
+  .lola-card h2 { font-size: 0.95rem; margin: 0 0 8px; }
+  .lola-texte { font-size: 0.85rem; line-height: 1.5; font-style: italic; }
+  footer { color: var(--muted); font-size: 0.7rem; margin-top: 8px; }
+  footer .recon { margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>WindRun — bulletin Saint-Leu</h1>
+    <p class="sub">Pour le 2026-12-18 — cycle AROME : 2026-12-18T00:00:00Z</p>
+    <p class="sub">Généré le 2026-12-18T13:56:28.973077+00:00 — données vieilles de 13.9 h</p>
+  </header>
+  <div class="warning-box">Donnees de prevision automatique, a titre informatif uniquement. Ce bulletin ne constitue en aucun cas une autorisation de voler. Le vent a 10 m du modele ne represente pas necessairement le vent reel au decollage (effets de relief locaux non resolus a la resolution du modele, 2,5 km). Verifiez toujours les conditions reelles sur site avant toute decision de vol.</div>
+  
+      <section class="lola-card">
+        <h2>Script Lola <span class="obs-tag">(~33 s, 82 mots)</span></h2>
+        <p class="lola-texte">Bulletin meteo parapente pour Saint-Leu, 2026-12-18. Donnees issues du modele AROME Meteo-France, cycle 2026-12-18T00:00:00Z, soit 13.9 heures avant cette generation. A Colimaçons (décollage), vent prevu entre 1 et 15 km/h, secteur NW. A Jardin botanique (Mascarin, survol), vent prevu entre 2 et 16 km/h, secteur WNW. A Kélonia (atterrissage, bord de mer), vent prevu entre 4 et 34 km/h, secteur NW. Ceci est une prevision automatique, pas une autorisation de vol : verifiez toujours les conditions reelles sur place avant de decoller.</p>
+      </section>
+  
+    <section class="obs-card">
+      <h2>Observations réelles <span class="obs-tag">(hors modèle)</span></h2>
+      
+        <div class="obs-row">
+          <span class="obs-label">Balise FFVL Kélonia (id 164)</span>
+          <span class="obs-na">Indisponible pour ce run — 403 Client Error: Forbidden for url: https://data.ffvl.fr/json/relevesmeteo.json</span>
+        </div>
+      
+        <div class="obs-row">
+          <span class="obs-label">Vigilance météo La Réunion</span>
+          <span class="obs-na">Non intégrée pour ce run — Telechargement http://vigilance.meteofrance.com/data/vigilance_OM.zip echoue : HTTPConnectionPool(host=&#x27;vigilance.meteofrance.com&#x27;, port=80): Max retries exceeded with url: /data/vigilance_OM.zip (Caused by NameResolutionError(&quot;HTTPConnection(host=&#x27;vigilance.meteofrance.com&#x27;, port=80): Failed to resolve &#x27;vigilance.meteofrance.com&#x27; ([Errno -2] Name or service not known)&quot;))</span>
+          <span class="obs-meta">L&#x27;API officielle &#x27;Bulletin Vigilance&#x27; en temps reel necessite un compte gratuit cree sur portail-api.meteofrance.fr (creation de compte hors de portee de cette session — a faire par Emmanuel).</span>
+        </div>
+      <div class="obs-row">
+        <span class="obs-label">Étude Windguru (previsions AROME)</span>
+        <span class="obs-meta">Aucun acces programmatique gratuit et conforme trouve pour consommer des previsions Windguru (notamment AROME) par API. L&#x27;API JSON documentee de Windguru (wgsapi.php) sert a UPLOADER des donnees de stations personnelles, pas a lire des previsions. L&#x27;acces aux previsions du site necessiterait soit un service commercial tiers (ex. extraction payante via Apify), soit une extraction du site non couverte par une autorisation explicite de Windguru — ecarte pour respecter la contrainte de licences du projet. Non integre dans cette version.</span>
+      </div>
+    </section>
+  <h2 class="section-title">Prévisions modèle <span class="obs-tag">(AROME)</span></h2>
+  
+    <section class="site-card">
+      <h2>Colimaçons (décollage)</h2>
+      <div class="chips"><span class="chip chip-ok">coordonnées confirmées (FFVL)</span></div>
+      <p class="meta">Maille AROME utilisée : -21.1250, 55.3000 (index 987167, écart 0.81 km)<br>Altitude terrain connue : 765 m —
+      Altitude de maille modèle : non disponible dans SP1/SP2 (non devinée)</p>
+      <div class="hours">
+        <div class="hour-row">
+          <div class="hour-label">06:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(243.0deg)">↑</span>
+            <span class="wind-value">3.9 km/h</span>
+            <span class="dir-value">ENE (63°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--wind)"></div><span class="bar-label">3.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--gust)"></div><span class="bar-label">17.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h <span class="warn" title="non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime).">ℹ</span></span><div class="bar-track"><span class="bar-na">—</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--cloud-low)"></div><span class="bar-label">24.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">07:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(9.0deg)">↑</span>
+            <span class="wind-value">1.4 km/h</span>
+            <span class="dir-value">S (189°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--wind)"></div><span class="bar-label">1.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--gust)"></div><span class="bar-label">7.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--cloud-low)"></div><span class="bar-label">43.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">08:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(31.0deg)">↑</span>
+            <span class="wind-value">7.0 km/h</span>
+            <span class="dir-value">SSW (211°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--wind)"></div><span class="bar-label">7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--gust)"></div><span class="bar-label">14</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--cloud-low)"></div><span class="bar-label">9.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">09:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(41.0deg)">↑</span>
+            <span class="wind-value">11.0 km/h</span>
+            <span class="dir-value">SW (221°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--wind)"></div><span class="bar-label">11</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--gust)"></div><span class="bar-label">21</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.03</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">10:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(71.0deg)">↑</span>
+            <span class="wind-value">12.0 km/h</span>
+            <span class="dir-value">WSW (251°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--wind)"></div><span class="bar-label">12</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:var(--gust)"></div><span class="bar-label">23.3</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.05</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--cloud-mid)"></div><span class="bar-label">1.5026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">11:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(106.0deg)">↑</span>
+            <span class="wind-value">9.3 km/h</span>
+            <span class="dir-value">WNW (286°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--wind)"></div><span class="bar-label">9.3</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--gust)"></div><span class="bar-label">26.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.02</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--cloud-mid)"></div><span class="bar-label">4.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">12:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(130.0deg)">↑</span>
+            <span class="wind-value">10.8 km/h</span>
+            <span class="dir-value">NW (310°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--wind)"></div><span class="bar-label">10.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gust)"></div><span class="bar-label">22.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.01</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">13:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(83.0deg)">↑</span>
+            <span class="wind-value">15.0 km/h</span>
+            <span class="dir-value">W (263°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--wind)"></div><span class="bar-label">15</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--gust)"></div><span class="bar-label">27</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.02</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">14:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(84.0deg)">↑</span>
+            <span class="wind-value">12.4 km/h</span>
+            <span class="dir-value">W (264°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--wind)"></div><span class="bar-label">12.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--gust)"></div><span class="bar-label">29</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.05</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:93%;background:var(--cloud-low)"></div><span class="bar-label">93.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">15:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(67.0deg)">↑</span>
+            <span class="wind-value">9.5 km/h</span>
+            <span class="dir-value">WSW (247°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--wind)"></div><span class="bar-label">9.5</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--gust)"></div><span class="bar-label">24.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.05</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--cloud-low)"></div><span class="bar-label">73.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">16:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(51.0deg)">↑</span>
+            <span class="wind-value">8.2 km/h</span>
+            <span class="dir-value">SW (231°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--wind)"></div><span class="bar-label">8.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--gust)"></div><span class="bar-label">21.6</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.04</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:71%;background:var(--cloud-low)"></div><span class="bar-label">70.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">17:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(43.0deg)">↑</span>
+            <span class="wind-value">13.9 km/h</span>
+            <span class="dir-value">SW (223°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--wind)"></div><span class="bar-label">13.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--gust)"></div><span class="bar-label">25.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--cloud-low)"></div><span class="bar-label">57.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">18:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(53.0deg)">↑</span>
+            <span class="wind-value">7.5 km/h</span>
+            <span class="dir-value">SW (233°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--wind)"></div><span class="bar-label">7.5</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--gust)"></div><span class="bar-label">25.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--cloud-low)"></div><span class="bar-label">10.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div></div>
+      
+      <h3 class="vp-title">Profil vertical du vent (HP1) — altitudes au-dessus du sol du modèle (AGL)</h3>
+      <div class="vp-table"><div class="vp-row"><span class="vp-hour">06:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(71.0deg)">↑</span><span class="vp-val">2.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(9.0deg)">↑</span><span class="vp-val">13.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(226.0deg)">↑</span><span class="vp-val">5.3 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">07:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(14.0deg)">↑</span><span class="vp-val">5.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(10.0deg)">↑</span><span class="vp-val">8.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(0.0deg)">↑</span><span class="vp-val">5.8 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">08:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(349.0deg)">↑</span><span class="vp-val">9.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(337.0deg)">↑</span><span class="vp-val">9.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(320.0deg)">↑</span><span class="vp-val">4.6 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">09:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(8.0deg)">↑</span><span class="vp-val">16.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(320.0deg)">↑</span><span class="vp-val">10.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(187.0deg)">↑</span><span class="vp-val">8.7 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">10:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(29.0deg)">↑</span><span class="vp-val">13.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(352.0deg)">↑</span><span class="vp-val">10.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(231.0deg)">↑</span><span class="vp-val">12.7 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">11:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(95.0deg)">↑</span><span class="vp-val">4.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(2.0deg)">↑</span><span class="vp-val">2.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(255.0deg)">↑</span><span class="vp-val">13.1 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">12:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(138.0deg)">↑</span><span class="vp-val">7.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(327.0deg)">↑</span><span class="vp-val">4.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(246.0deg)">↑</span><span class="vp-val">5.9 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">13:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(107.0deg)">↑</span><span class="vp-val">11.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(53.0deg)">↑</span><span class="vp-val">3.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(313.0deg)">↑</span><span class="vp-val">11.5 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">14:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(114.0deg)">↑</span><span class="vp-val">4.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(321.0deg)">↑</span><span class="vp-val">10.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(301.0deg)">↑</span><span class="vp-val">15.8 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">15:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(61.0deg)">↑</span><span class="vp-val">3.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(37.0deg)">↑</span><span class="vp-val">7.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(307.0deg)">↑</span><span class="vp-val">14.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">16:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(267.0deg)">↑</span><span class="vp-val">2.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(321.0deg)">↑</span><span class="vp-val">8.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(331.0deg)">↑</span><span class="vp-val">12.8 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">17:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(14.0deg)">↑</span><span class="vp-val">8.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(330.0deg)">↑</span><span class="vp-val">12.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(323.0deg)">↑</span><span class="vp-val">12.5 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">18:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(341.0deg)">↑</span><span class="vp-val">1.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(344.0deg)">↑</span><span class="vp-val">14.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(332.0deg)">↑</span><span class="vp-val">14.4 km/h</span></div></div></div></div>
+    </section>
+    <section class="site-card">
+      <h2>Jardin botanique (Mascarin, survol)</h2>
+      <div class="chips"><span class="chip chip-warn">coordonnées provisoires</span></div>
+      <p class="meta">Maille AROME utilisée : -21.1500, 55.3000 (index 988562, écart 1.45 km)<br>Altitude terrain connue : None m —
+      Altitude de maille modèle : non disponible dans SP1/SP2 (non devinée)</p>
+      <div class="hours">
+        <div class="hour-row">
+          <div class="hour-label">06:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(180.0deg)">↑</span>
+            <span class="wind-value">3.1 km/h</span>
+            <span class="dir-value">N (0°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--wind)"></div><span class="bar-label">3.1</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--gust)"></div><span class="bar-label">18.5</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h <span class="warn" title="non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime).">ℹ</span></span><div class="bar-track"><span class="bar-na">—</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--cloud-low)"></div><span class="bar-label">2.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">07:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(251.0deg)">↑</span>
+            <span class="wind-value">2.3 km/h</span>
+            <span class="dir-value">ENE (71°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--wind)"></div><span class="bar-label">2.3</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--gust)"></div><span class="bar-label">6.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--cloud-low)"></div><span class="bar-label">32.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">08:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(54.0deg)">↑</span>
+            <span class="wind-value">6.2 km/h</span>
+            <span class="dir-value">SW (234°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--wind)"></div><span class="bar-label">6.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--gust)"></div><span class="bar-label">13.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--cloud-low)"></div><span class="bar-label">3.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">09:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(52.0deg)">↑</span>
+            <span class="wind-value">9.7 km/h</span>
+            <span class="dir-value">SW (232°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--wind)"></div><span class="bar-label">9.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--gust)"></div><span class="bar-label">19.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--cloud-low)"></div><span class="bar-label">68.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">10:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(44.0deg)">↑</span>
+            <span class="wind-value">12.1 km/h</span>
+            <span class="dir-value">SW (224°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--wind)"></div><span class="bar-label">12.1</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--gust)"></div><span class="bar-label">24.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--cloud-mid)"></div><span class="bar-label">17.5026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">11:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(127.0deg)">↑</span>
+            <span class="wind-value">9.2 km/h</span>
+            <span class="dir-value">NW (307°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--wind)"></div><span class="bar-label">9.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--gust)"></div><span class="bar-label">25.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">12:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(116.0deg)">↑</span>
+            <span class="wind-value">14.8 km/h</span>
+            <span class="dir-value">WNW (296°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--wind)"></div><span class="bar-label">14.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--gust)"></div><span class="bar-label">27.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--cloud-mid)"></div><span class="bar-label">78.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">13:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(99.0deg)">↑</span>
+            <span class="wind-value">12.8 km/h</span>
+            <span class="dir-value">W (279°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--wind)"></div><span class="bar-label">12.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--gust)"></div><span class="bar-label">27.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.01</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--cloud-mid)"></div><span class="bar-label">13.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">14:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(107.0deg)">↑</span>
+            <span class="wind-value">13.0 km/h</span>
+            <span class="dir-value">WNW (287°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--wind)"></div><span class="bar-label">13</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--gust)"></div><span class="bar-label">25</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.02</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:98%;background:var(--cloud-low)"></div><span class="bar-label">98.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">15:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(54.0deg)">↑</span>
+            <span class="wind-value">7.2 km/h</span>
+            <span class="dir-value">SW (234°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--wind)"></div><span class="bar-label">7.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--gust)"></div><span class="bar-label">25.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.02</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-low)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">16:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(68.0deg)">↑</span>
+            <span class="wind-value">10.9 km/h</span>
+            <span class="dir-value">WSW (248°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--wind)"></div><span class="bar-label">10.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--gust)"></div><span class="bar-label">24.3</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0.02</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--cloud-low)"></div><span class="bar-label">6.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">17:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(38.0deg)">↑</span>
+            <span class="wind-value">16.5 km/h</span>
+            <span class="dir-value">SW (218°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--wind)"></div><span class="bar-label">16.5</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--gust)"></div><span class="bar-label">31.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--cloud-low)"></div><span class="bar-label">15.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">18:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(64.0deg)">↑</span>
+            <span class="wind-value">7.9 km/h</span>
+            <span class="dir-value">WSW (244°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--wind)"></div><span class="bar-label">7.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--gust)"></div><span class="bar-label">29</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-low)"></div><span class="bar-label">0.00329995</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div></div>
+      
+      <h3 class="vp-title">Profil vertical du vent (HP1) — altitudes au-dessus du sol du modèle (AGL)</h3>
+      <div class="vp-table"><div class="vp-row"><span class="vp-hour">06:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(147.0deg)">↑</span><span class="vp-val">7.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(9.0deg)">↑</span><span class="vp-val">7.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(15.0deg)">↑</span><span class="vp-val">8.4 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">07:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(90.0deg)">↑</span><span class="vp-val">3.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(12.0deg)">↑</span><span class="vp-val">2.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(341.0deg)">↑</span><span class="vp-val">8.5 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">08:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(344.0deg)">↑</span><span class="vp-val">4.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(336.0deg)">↑</span><span class="vp-val">8.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(319.0deg)">↑</span><span class="vp-val">13.8 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">09:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(6.0deg)">↑</span><span class="vp-val">13.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(341.0deg)">↑</span><span class="vp-val">13.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(229.0deg)">↑</span><span class="vp-val">6.3 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">10:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(17.0deg)">↑</span><span class="vp-val">10.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(359.0deg)">↑</span><span class="vp-val">10.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(290.0deg)">↑</span><span class="vp-val">5.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">11:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(132.0deg)">↑</span><span class="vp-val">7.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(68.0deg)">↑</span><span class="vp-val">6.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(321.0deg)">↑</span><span class="vp-val">3.3 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">12:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(152.0deg)">↑</span><span class="vp-val">8.7 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(277.0deg)">↑</span><span class="vp-val">1.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(289.0deg)">↑</span><span class="vp-val">3.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">13:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(105.0deg)">↑</span><span class="vp-val">5.7 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(47.0deg)">↑</span><span class="vp-val">2.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(349.0deg)">↑</span><span class="vp-val">4.7 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">14:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(124.0deg)">↑</span><span class="vp-val">10.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(105.0deg)">↑</span><span class="vp-val">2.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(305.0deg)">↑</span><span class="vp-val">8.5 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">15:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(333.0deg)">↑</span><span class="vp-val">1.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(28.0deg)">↑</span><span class="vp-val">5.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(14.0deg)">↑</span><span class="vp-val">7.1 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">16:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(77.0deg)">↑</span><span class="vp-val">2.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(334.0deg)">↑</span><span class="vp-val">9.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(331.0deg)">↑</span><span class="vp-val">9.8 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">17:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(36.0deg)">↑</span><span class="vp-val">14.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(351.0deg)">↑</span><span class="vp-val">11.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(305.0deg)">↑</span><span class="vp-val">14.4 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">18:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(105.0deg)">↑</span><span class="vp-val">5.4 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(8.0deg)">↑</span><span class="vp-val">11.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(331.0deg)">↑</span><span class="vp-val">17.3 km/h</span></div></div></div></div>
+    </section>
+    <section class="site-card">
+      <h2>Kélonia (atterrissage, bord de mer)</h2>
+      <div class="chips"><span class="chip chip-ok">coordonnées confirmées (FFVL)</span></div>
+      <p class="meta">Maille AROME utilisée : -21.1500, 55.2750 (index 988561, écart 0.41 km)<br>Altitude terrain connue : 2 m —
+      Altitude de maille modèle : non disponible dans SP1/SP2 (non devinée)</p>
+      <div class="hours">
+        <div class="hour-row">
+          <div class="hour-label">06:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(180.0deg)">↑</span>
+            <span class="wind-value">8.0 km/h</span>
+            <span class="dir-value">N (0°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--wind)"></div><span class="bar-label">8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--gust)"></div><span class="bar-label">19.6</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h <span class="warn" title="non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime).">ℹ</span></span><div class="bar-track"><span class="bar-na">—</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--cloud-low)"></div><span class="bar-label">0.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">07:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(251.0deg)">↑</span>
+            <span class="wind-value">4.7 km/h</span>
+            <span class="dir-value">ENE (71°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--wind)"></div><span class="bar-label">4.7</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--gust)"></div><span class="bar-label">11.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--cloud-low)"></div><span class="bar-label">7.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">08:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(331.0deg)">↑</span>
+            <span class="wind-value">4.0 km/h</span>
+            <span class="dir-value">SSE (151°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--wind)"></div><span class="bar-label">4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--gust)"></div><span class="bar-label">6.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--cloud-low)"></div><span class="bar-label">3.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">09:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(1.0deg)">↑</span>
+            <span class="wind-value">6.4 km/h</span>
+            <span class="dir-value">S (181°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--wind)"></div><span class="bar-label">6.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--gust)"></div><span class="bar-label">10.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--cloud-low)"></div><span class="bar-label">47.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--cloud-mid)"></div><span class="bar-label">0.5026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">10:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(1.0deg)">↑</span>
+            <span class="wind-value">25.9 km/h</span>
+            <span class="dir-value">S (181°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--wind)"></div><span class="bar-label">25.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--gust)"></div><span class="bar-label">31.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--cloud-low)"></div><span class="bar-label">75.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cloud-mid)"></div><span class="bar-label">100.003</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">11:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(348.0deg)">↑</span>
+            <span class="wind-value">17.6 km/h</span>
+            <span class="dir-value">SSE (168°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--wind)"></div><span class="bar-label">17.6</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--gust)"></div><span class="bar-label">31.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:83%;background:var(--cloud-low)"></div><span class="bar-label">83.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--cloud-mid)"></div><span class="bar-label">92.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">12:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(146.0deg)">↑</span>
+            <span class="wind-value">22.4 km/h</span>
+            <span class="dir-value">NW (326°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--wind)"></div><span class="bar-label">22.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--gust)"></div><span class="bar-label">14.1</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--cloud-low)"></div><span class="bar-label">66.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:99%;background:var(--cloud-mid)"></div><span class="bar-label">99.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">13:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(130.0deg)">↑</span>
+            <span class="wind-value">18.6 km/h</span>
+            <span class="dir-value">NW (310°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--wind)"></div><span class="bar-label">18.6</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--gust)"></div><span class="bar-label">26.5</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--cloud-low)"></div><span class="bar-label">84.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:97%;background:var(--cloud-mid)"></div><span class="bar-label">97.0026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">14:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(125.0deg)">↑</span>
+            <span class="wind-value">5.2 km/h</span>
+            <span class="dir-value">NW (305°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--wind)"></div><span class="bar-label">5.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--gust)"></div><span class="bar-label">23</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--cloud-low)"></div><span class="bar-label">59.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">15:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(347.0deg)">↑</span>
+            <span class="wind-value">13.4 km/h</span>
+            <span class="dir-value">SSE (167°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--wind)"></div><span class="bar-label">13.4</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--gust)"></div><span class="bar-label">16.9</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--cloud-low)"></div><span class="bar-label">11.0033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--cloud-mid)"></div><span class="bar-label">54.5026</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">16:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(357.0deg)">↑</span>
+            <span class="wind-value">34.2 km/h</span>
+            <span class="dir-value">S (177°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--wind)"></div><span class="bar-label">34.2</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--gust)"></div><span class="bar-label">41.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--cloud-low)"></div><span class="bar-label">4.5033</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">17:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(354.0deg)">↑</span>
+            <span class="wind-value">33.6 km/h</span>
+            <span class="dir-value">S (174°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:56%;background:var(--wind)"></div><span class="bar-label">33.6</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--gust)"></div><span class="bar-label">43.1</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-low)"></div><span class="bar-label">0.00329995</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div>
+        <div class="hour-row">
+          <div class="hour-label">18:00</div>
+          <div class="wind-cell">
+            <span class="arrow" style="transform:rotate(358.0deg)">↑</span>
+            <span class="wind-value">30.1 km/h</span>
+            <span class="dir-value">S (178°)</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-tag">Vent</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--wind)"></div><span class="bar-label">30.1</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Rafales</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--gust)"></div><span class="bar-label">41.8</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Pluie/h</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--rain)"></div><span class="bar-label">0</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. basse</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-low)"></div><span class="bar-label">0.00329995</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. moyenne</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-mid)"></div><span class="bar-label">0.00259997</span></div></div>
+            <div class="bar-row"><span class="bar-tag">Neb. haute</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--cloud-high)"></div><span class="bar-label">0.00279996</span></div></div>
+          </div>
+        </div></div>
+      
+      <h3 class="vp-title">Profil vertical du vent (HP1) — altitudes au-dessus du sol du modèle (AGL)</h3>
+      <div class="vp-table"><div class="vp-row"><span class="vp-hour">06:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(155.0deg)">↑</span><span class="vp-val">10.7 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(134.0deg)">↑</span><span class="vp-val">9.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(3.0deg)">↑</span><span class="vp-val">12.9 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">07:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(106.0deg)">↑</span><span class="vp-val">4.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(64.0deg)">↑</span><span class="vp-val">4.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(58.0deg)">↑</span><span class="vp-val">4.9 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">08:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(29.0deg)">↑</span><span class="vp-val">6.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(10.0deg)">↑</span><span class="vp-val">3.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(328.0deg)">↑</span><span class="vp-val">12.4 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">09:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(352.0deg)">↑</span><span class="vp-val">8.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(358.0deg)">↑</span><span class="vp-val">11.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(340.0deg)">↑</span><span class="vp-val">12.7 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">10:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(17.0deg)">↑</span><span class="vp-val">12.2 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(343.0deg)">↑</span><span class="vp-val">7.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(320.0deg)">↑</span><span class="vp-val">12.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">11:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(191.0deg)">↑</span><span class="vp-val">5.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(125.0deg)">↑</span><span class="vp-val">7.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(57.0deg)">↑</span><span class="vp-val">8.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">12:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(161.0deg)">↑</span><span class="vp-val">7.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(271.0deg)">↑</span><span class="vp-val">2.6 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(30.0deg)">↑</span><span class="vp-val">4.4 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">13:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(108.0deg)">↑</span><span class="vp-val">9.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(192.0deg)">↑</span><span class="vp-val">7.7 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(36.0deg)">↑</span><span class="vp-val">8.0 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">14:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(127.0deg)">↑</span><span class="vp-val">10.8 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(188.0deg)">↑</span><span class="vp-val">6.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(40.0deg)">↑</span><span class="vp-val">6.5 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">15:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(223.0deg)">↑</span><span class="vp-val">2.9 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(116.0deg)">↑</span><span class="vp-val">2.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(21.0deg)">↑</span><span class="vp-val">7.9 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">16:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(352.0deg)">↑</span><span class="vp-val">2.5 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(321.0deg)">↑</span><span class="vp-val">7.7 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(320.0deg)">↑</span><span class="vp-val">9.4 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">17:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(25.0deg)">↑</span><span class="vp-val">11.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(6.0deg)">↑</span><span class="vp-val">7.1 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(326.0deg)">↑</span><span class="vp-val">12.2 km/h</span></div></div></div><div class="vp-row"><span class="vp-hour">18:00</span><div class="vp-cells"><div class="vp-cell"><span class="vp-alt">500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(87.0deg)">↑</span><span class="vp-val">4.0 km/h</span></div><div class="vp-cell"><span class="vp-alt">1000 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(111.0deg)">↑</span><span class="vp-val">6.3 km/h</span></div><div class="vp-cell"><span class="vp-alt">1500 m AGL</span><span class="arrow vp-arrow" style="transform:rotate(344.0deg)">↑</span><span class="vp-val">17.2 km/h</span></div></div></div></div>
+    </section>
+  <footer>
+    <div>Source : Meteo-France — modele AROME Outre-Mer (domaine INDIEN, resolution 0.025 deg)</div>
+    <div class="recon">
+      <strong>Reconnaissance vent en altitude (paquets HP) :</strong> HP2 : disponible — variables : cc, ciwc, clwc, crwc, cswc, dpt, q, tke, unknown · HP3 : disponible — variables : rare, unknown · HP1 : disponible — variables : pres, r, t, u, v, wdir, ws, z<br>
+      <strong>Profil vertical (HP1) :</strong> Altitudes demandées présentes exactement dans le GRIB : 500 m AGL, 1000 m AGL, 1500 m AGL — metres au-dessus du SOL du point de grille modele (heightAboveGround) — PAS au-dessus du niveau de la mer<br>
+      <strong>Reconnaissance hauteur de base des nuages :</strong> aucune variable évoquant une base de nuage trouvée dans SP1/SP2<br>
+      <strong>Étude base des nuages (HP2) :</strong> Variables disponibles dans HP2 pertinentes pour une estimation future (fraction nuageuse &#x27;cc&#x27;, point de rosee &#x27;dpt&#x27;, humidite specifique &#x27;q&#x27; par niveau) : cc, ciwc, clwc, crwc, cswc, dpt, q, tke, unknown Aucune hauteur de base des nuages n&#x27;est calculee dans cette version : une estimation fiable necessiterait un calcul physique (ex. niveau de condensation par ascendance, a partir de temperature/point de rosee/humidite a plusieurs niveaux) qui n&#x27;a pas ete valide. Non invente.
+    </div>
+  </footer>
+</div>
+</body>
+</html>

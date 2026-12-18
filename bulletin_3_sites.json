@@ -1,0 +1,4360 @@
+{
+  "source": "Meteo-France — modele AROME Outre-Mer (domaine INDIEN, resolution 0.025 deg)",
+  "date_locale_cible": "2026-12-18",
+  "cycle_arome_utc": "2026-12-18T00:00:00Z",
+  "echeances_utilisees": {
+    "debut_h": 2,
+    "fin_h": 14
+  },
+  "genere_le_utc": "2026-12-18T13:56:28.973077+00:00",
+  "fraicheur_heures": 13.9,
+  "note_fraicheur": "Ecart, en heures, entre l'heure de reference du cycle AROME utilise et l'heure de generation de ce bulletin. Le cycle utilise n'est pas forcement le plus recent possible : find_run_for_target() choisit le cycle le plus recent dont la publication reelle est confirmee par le serveur (verification HTTP), et retombe sinon sur un cycle plus ancien.",
+  "avertissement": "Donnees de prevision automatique, a titre informatif uniquement. Ce bulletin ne constitue en aucun cas une autorisation de voler. Le vent a 10 m du modele ne represente pas necessairement le vent reel au decollage (effets de relief locaux non resolus a la resolution du modele, 2,5 km). Verifiez toujours les conditions reelles sur site avant toute decision de vol.",
+  "reconnaissance_vent_altitude_hp": {
+    "HP2": {
+      "disponible": true,
+      "variables_trouvees": [
+        "cc",
+        "ciwc",
+        "clwc",
+        "crwc",
+        "cswc",
+        "dpt",
+        "q",
+        "tke",
+        "unknown"
+      ]
+    },
+    "HP3": {
+      "disponible": true,
+      "variables_trouvees": [
+        "rare",
+        "unknown"
+      ]
+    },
+    "HP1": {
+      "disponible": true,
+      "variables_trouvees": [
+        "pres",
+        "r",
+        "t",
+        "u",
+        "v",
+        "wdir",
+        "ws",
+        "z"
+      ],
+      "note": "Disponibilite deduite de l'usage reel (telechargement+decodage reussis ci-dessus), et non d'une verification HEAD separee — celle-ci s'est montree peu fiable sur cet hebergeur (faux-negatif transitoire observe en V0.4) et indiquait a tort 'indisponible' malgre des donnees reelles exploitees avec succes."
+    }
+  },
+  "profil_vertical_hp1_info": {
+    "types_de_niveau_grib": [
+      "heightAboveGround"
+    ],
+    "unite_altitudes": "metres au-dessus du SOL du point de grille modele (heightAboveGround) — PAS au-dessus du niveau de la mer",
+    "niveaux_reels_grib": [
+      20,
+      50,
+      100,
+      250,
+      500,
+      750,
+      1000,
+      1250,
+      1500,
+      2000,
+      2500,
+      3000
+    ],
+    "altitudes_demandees_m": [
+      500,
+      800,
+      1000,
+      1500
+    ],
+    "altitudes_valides_m": [
+      500,
+      1000,
+      1500
+    ],
+    "toutes_variables_hp1": [
+      "pres",
+      "r",
+      "t",
+      "u",
+      "v",
+      "wdir",
+      "ws",
+      "z"
+    ],
+    "note": "typeOfLevel rapporte tel que lu dans le GRIB, sans le traduire en \"hauteur au-dessus du niveau de la mer\" sans verification explicite. Seules les altitudes listees dans altitudes_valides_m, identiques aux niveaux reels du modele, sont extraites heure par heure — aucune interpolation n'est effectuee."
+  },
+  "etude_base_nuages_hp2": "Variables disponibles dans HP2 pertinentes pour une estimation future (fraction nuageuse 'cc', point de rosee 'dpt', humidite specifique 'q' par niveau) : cc, ciwc, clwc, crwc, cswc, dpt, q, tke, unknown Aucune hauteur de base des nuages n'est calculee dans cette version : une estimation fiable necessiterait un calcul physique (ex. niveau de condensation par ascendance, a partir de temperature/point de rosee/humidite a plusieurs niveaux) qui n'a pas ete valide. Non invente.",
+  "reconnaissance_base_nuages": [],
+  "diagnostic_variables_sp1": [
+    {
+      "shortName": "10wdir",
+      "name": "10 metre wind direction",
+      "typeOfLevel": "heightAboveGround",
+      "level": 10
+    },
+    {
+      "shortName": "10si",
+      "name": "10 metre wind speed",
+      "typeOfLevel": "heightAboveGround",
+      "level": 10
+    },
+    {
+      "shortName": "prmsl",
+      "name": "Pressure reduced to MSL",
+      "typeOfLevel": "meanSea",
+      "level": 0
+    },
+    {
+      "shortName": "10u",
+      "name": "10 metre U wind component",
+      "typeOfLevel": "heightAboveGround",
+      "level": 10
+    },
+    {
+      "shortName": "10v",
+      "name": "10 metre V wind component",
+      "typeOfLevel": "heightAboveGround",
+      "level": 10
+    },
+    {
+      "shortName": "2t",
+      "name": "2 metre temperature",
+      "typeOfLevel": "heightAboveGround",
+      "level": 2
+    },
+    {
+      "shortName": "2r",
+      "name": "2 metre relative humidity",
+      "typeOfLevel": "heightAboveGround",
+      "level": 2
+    }
+  ],
+  "diagnostic_variables_sp2": [
+    {
+      "shortName": "2d",
+      "name": "2 metre dewpoint temperature",
+      "typeOfLevel": "heightAboveGround",
+      "level": 2
+    },
+    {
+      "shortName": "2sh",
+      "name": "2 metre specific humidity",
+      "typeOfLevel": "heightAboveGround",
+      "level": 2
+    },
+    {
+      "shortName": "sp",
+      "name": "Surface pressure",
+      "typeOfLevel": "surface",
+      "level": 0
+    },
+    {
+      "shortName": "t",
+      "name": "Temperature",
+      "typeOfLevel": "surface",
+      "level": 0
+    },
+    {
+      "shortName": "CAPE_INS",
+      "name": "Convective Available Potential Energy instantaneous",
+      "typeOfLevel": "unknown",
+      "level": 0
+    },
+    {
+      "shortName": "blh",
+      "name": "Boundary layer height",
+      "typeOfLevel": "surface",
+      "level": 0
+    }
+  ],
+  "observations_reelles": {
+    "balise_ffvl_kelonia": {
+      "disponible": false,
+      "detail": "403 Client Error: Forbidden for url: https://data.ffvl.fr/json/relevesmeteo.json"
+    },
+    "vigilance_reunion": {
+      "disponible": false,
+      "detail": "Telechargement http://vigilance.meteofrance.com/data/vigilance_OM.zip echoue : HTTPConnectionPool(host='vigilance.meteofrance.com', port=80): Max retries exceeded with url: /data/vigilance_OM.zip (Caused by NameResolutionError(\"HTTPConnection(host='vigilance.meteofrance.com', port=80): Failed to resolve 'vigilance.meteofrance.com' ([Errno -2] Name or service not known)\"))",
+      "note": "L'API officielle 'Bulletin Vigilance' en temps reel necessite un compte gratuit cree sur portail-api.meteofrance.fr (creation de compte hors de portee de cette session — a faire par Emmanuel)."
+    },
+    "etude_windguru": "Aucun acces programmatique gratuit et conforme trouve pour consommer des previsions Windguru (notamment AROME) par API. L'API JSON documentee de Windguru (wgsapi.php) sert a UPLOADER des donnees de stations personnelles, pas a lire des previsions. L'acces aux previsions du site necessiterait soit un service commercial tiers (ex. extraction payante via Apify), soit une extraction du site non couverte par une autorisation explicite de Windguru — ecarte pour respecter la contrainte de licences du projet. Non integre dans cette version."
+  },
+  "sites": {
+    "colimacons": {
+      "nom": "Colimaçons (décollage)",
+      "latitude_demandee": -21.1317,
+      "longitude_demandee": 55.3031,
+      "coordonnees_confirmees": true,
+      "note_coordonnees": "Fiche officielle FFVL (intranet.ffvl.fr/terrain/1278), confirmee aussi par Kolim Team et l'office de tourisme.",
+      "altitude_terrain_connue_m": 765,
+      "maille_arome_selectionnee": {
+        "maille_latitude": -21.124999999999876,
+        "maille_longitude": 55.29999999999872,
+        "maille_index": 987167,
+        "distance_km": 0.8114578693288662
+      },
+      "altitude_maille_modele": {
+        "altitude_maille_m": null,
+        "source_champ": null,
+        "disponible": false
+      },
+      "previsions_horaires": [
+        {
+          "heure_locale": "06:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 2,
+          "vent_kmh": 3.9,
+          "direction_deg": 63.0,
+          "direction_cardinale": "ENE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 4.926067331805825,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 1,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": null,
+            "note_horaire": "non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 24.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "07:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 3,
+          "vent_kmh": 1.4,
+          "direction_deg": 189.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 1.9974138750694692,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 2,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 43.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "08:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 4,
+          "vent_kmh": 7.0,
+          "direction_deg": 211.0,
+          "direction_cardinale": "SSW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 3.9025128232315183,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 3,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 9.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "09:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 5,
+          "vent_kmh": 11.0,
+          "direction_deg": 221.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 5.828230046667159,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 4,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.03125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.03,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "10:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 6,
+          "vent_kmh": 12.0,
+          "direction_deg": 251.0,
+          "direction_cardinale": "WSW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.461834930814803,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 5,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.078125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.05,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 1.502599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "11:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 7,
+          "vent_kmh": 9.3,
+          "direction_deg": 286.0,
+          "direction_cardinale": "WNW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.424761649221182,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 6,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.1015625,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.02,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 4.002599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "12:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 8,
+          "vent_kmh": 10.8,
+          "direction_deg": 310.0,
+          "direction_cardinale": "NW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.211659796535969,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 7,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.109375,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.01,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "13:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 9,
+          "vent_kmh": 15.0,
+          "direction_deg": 263.0,
+          "direction_cardinale": "W",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.5087052546441555,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 8,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.02,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "14:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 10,
+          "vent_kmh": 12.4,
+          "direction_deg": 264.0,
+          "direction_cardinale": "W",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 8.046966034919024,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 9,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.1796875,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.05,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 93.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "15:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 11,
+          "vent_kmh": 9.5,
+          "direction_deg": 247.0,
+          "direction_cardinale": "WSW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.9095783941447735,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 10,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.2265625,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.05,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 73.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "16:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 12,
+          "vent_kmh": 8.2,
+          "direction_deg": 231.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 5.986347829923034,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 11,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.265625,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.04,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 70.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "17:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 13,
+          "vent_kmh": 13.9,
+          "direction_deg": 223.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.196901176124811,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 12,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.265625,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 57.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "18:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 14,
+          "vent_kmh": 7.5,
+          "direction_deg": 233.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.12617040425539,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 13,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.265625,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 10.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        }
+      ],
+      "profil_vertical_hp1": [
+        {
+          "heure_locale": "06:00",
+          "echeance_h": 2,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 2.9,
+              "direction_deg": 251.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 13.3,
+              "direction_deg": 189.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 5.3,
+              "direction_deg": 46.0,
+              "direction_cardinale": "NE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "07:00",
+          "echeance_h": 3,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 5.0,
+              "direction_deg": 194.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 8.8,
+              "direction_deg": 190.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 5.8,
+              "direction_deg": 180.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "08:00",
+          "echeance_h": 4,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 9.2,
+              "direction_deg": 169.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 9.8,
+              "direction_deg": 157.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 4.6,
+              "direction_deg": 140.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "09:00",
+          "echeance_h": 5,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 16.2,
+              "direction_deg": 188.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 10.1,
+              "direction_deg": 140.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.7,
+              "direction_deg": 7.0,
+              "direction_cardinale": "N",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "10:00",
+          "echeance_h": 6,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 13.5,
+              "direction_deg": 209.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 10.0,
+              "direction_deg": 172.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.7,
+              "direction_deg": 51.0,
+              "direction_cardinale": "NE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "11:00",
+          "echeance_h": 7,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 4.9,
+              "direction_deg": 275.0,
+              "direction_cardinale": "W",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.5,
+              "direction_deg": 182.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 13.1,
+              "direction_deg": 75.0,
+              "direction_cardinale": "ENE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "12:00",
+          "echeance_h": 8,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 7.4,
+              "direction_deg": 318.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 4.3,
+              "direction_deg": 147.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 5.9,
+              "direction_deg": 66.0,
+              "direction_cardinale": "ENE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "13:00",
+          "echeance_h": 9,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 11.2,
+              "direction_deg": 287.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 3.0,
+              "direction_deg": 233.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 11.5,
+              "direction_deg": 133.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "14:00",
+          "echeance_h": 10,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 4.9,
+              "direction_deg": 294.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 10.0,
+              "direction_deg": 141.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 15.8,
+              "direction_deg": 121.0,
+              "direction_cardinale": "ESE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "15:00",
+          "echeance_h": 11,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 3.8,
+              "direction_deg": 241.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.4,
+              "direction_deg": 217.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 14.2,
+              "direction_deg": 127.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "16:00",
+          "echeance_h": 12,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 2.4,
+              "direction_deg": 87.0,
+              "direction_cardinale": "E",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 8.0,
+              "direction_deg": 141.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.8,
+              "direction_deg": 151.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "17:00",
+          "echeance_h": 13,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 8.8,
+              "direction_deg": 194.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 12.9,
+              "direction_deg": 150.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.5,
+              "direction_deg": 143.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "18:00",
+          "echeance_h": 14,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 1.2,
+              "direction_deg": 161.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 14.8,
+              "direction_deg": 164.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 14.4,
+              "direction_deg": 152.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        }
+      ]
+    },
+    "jardin_botanique": {
+      "nom": "Jardin botanique (Mascarin, survol)",
+      "latitude_demandee": -21.1377,
+      "longitude_demandee": 55.2955,
+      "coordonnees_confirmees": false,
+      "note_coordonnees": "Conserve provisoirement (V0.2) — pas de fiche FFVL equivalente trouvee pour ce point de survol intermediaire. A confirmer si une precision plus fine est necessaire.",
+      "altitude_terrain_connue_m": null,
+      "maille_arome_selectionnee": {
+        "maille_latitude": -21.149999999999874,
+        "maille_longitude": 55.29999999999872,
+        "maille_index": 988562,
+        "distance_km": 1.4451806147402535
+      },
+      "altitude_maille_modele": {
+        "altitude_maille_m": null,
+        "source_champ": null,
+        "disponible": false
+      },
+      "previsions_horaires": [
+        {
+          "heure_locale": "06:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 2,
+          "vent_kmh": 3.1,
+          "direction_deg": 0.0,
+          "direction_cardinale": "N",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 5.152629831805825,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 1,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": null,
+            "note_horaire": "non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 2.5032999459654093,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "07:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 3,
+          "vent_kmh": 2.3,
+          "direction_deg": 71.0,
+          "direction_cardinale": "ENE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 1.7161638750694692,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 2,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 32.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "08:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 4,
+          "vent_kmh": 6.2,
+          "direction_deg": 234.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 3.6603253232315183,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 3,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 3.5032999459654093,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "09:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 5,
+          "vent_kmh": 9.7,
+          "direction_deg": 232.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 5.515730046667159,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 4,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 68.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "10:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 6,
+          "vent_kmh": 12.1,
+          "direction_deg": 224.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.860272430814803,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 5,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 17.502599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "11:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 7,
+          "vent_kmh": 9.2,
+          "direction_deg": 307.0,
+          "direction_cardinale": "NW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.151324149221182,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 6,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "12:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 8,
+          "vent_kmh": 14.8,
+          "direction_deg": 296.0,
+          "direction_cardinale": "WNW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.696034796535969,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 7,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 78.0025999667123,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "13:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 9,
+          "vent_kmh": 12.8,
+          "direction_deg": 279.0,
+          "direction_cardinale": "W",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.6805802546441555,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 8,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0078125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.01,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 13.002599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "14:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 10,
+          "vent_kmh": 13.0,
+          "direction_deg": 287.0,
+          "direction_cardinale": "WNW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.9375910349190235,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 9,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.03125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.02,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 98.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "15:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 11,
+          "vent_kmh": 7.2,
+          "direction_deg": 234.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.0033283941447735,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 10,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0546875,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.02,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 100.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "16:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 12,
+          "vent_kmh": 10.9,
+          "direction_deg": 248.0,
+          "direction_cardinale": "WSW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.759785329923034,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 11,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0703125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.02,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 6.003299945965409,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "17:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 13,
+          "vent_kmh": 16.5,
+          "direction_deg": 218.0,
+          "direction_cardinale": "SW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 8.814088676124811,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 12,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0703125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 15.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "18:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 14,
+          "vent_kmh": 7.9,
+          "direction_deg": 244.0,
+          "direction_cardinale": "WSW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 8.06367040425539,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 13,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0703125,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 0.003299945965409279,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        }
+      ],
+      "profil_vertical_hp1": [
+        {
+          "heure_locale": "06:00",
+          "echeance_h": 2,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 7.3,
+              "direction_deg": 327.0,
+              "direction_cardinale": "NNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.4,
+              "direction_deg": 189.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.4,
+              "direction_deg": 195.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "07:00",
+          "echeance_h": 3,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 3.4,
+              "direction_deg": 270.0,
+              "direction_cardinale": "W",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.6,
+              "direction_deg": 192.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.5,
+              "direction_deg": 161.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "08:00",
+          "echeance_h": 4,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 4.2,
+              "direction_deg": 164.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 8.2,
+              "direction_deg": 156.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 13.8,
+              "direction_deg": 139.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "09:00",
+          "echeance_h": 5,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 13.2,
+              "direction_deg": 186.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 13.1,
+              "direction_deg": 161.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 6.3,
+              "direction_deg": 49.0,
+              "direction_cardinale": "NE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "10:00",
+          "echeance_h": 6,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 10.6,
+              "direction_deg": 197.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 10.6,
+              "direction_deg": 179.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 5.2,
+              "direction_deg": 110.0,
+              "direction_cardinale": "ESE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "11:00",
+          "echeance_h": 7,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 7.4,
+              "direction_deg": 312.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 6.9,
+              "direction_deg": 248.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 3.3,
+              "direction_deg": 141.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "12:00",
+          "echeance_h": 8,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 8.7,
+              "direction_deg": 332.0,
+              "direction_cardinale": "NNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 1.3,
+              "direction_deg": 97.0,
+              "direction_cardinale": "E",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 3.2,
+              "direction_deg": 109.0,
+              "direction_cardinale": "ESE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "13:00",
+          "echeance_h": 9,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 5.7,
+              "direction_deg": 285.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.6,
+              "direction_deg": 227.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 4.7,
+              "direction_deg": 169.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "14:00",
+          "echeance_h": 10,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 10.5,
+              "direction_deg": 304.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.1,
+              "direction_deg": 285.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.5,
+              "direction_deg": 125.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "15:00",
+          "echeance_h": 11,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 1.6,
+              "direction_deg": 153.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 5.3,
+              "direction_deg": 208.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 7.1,
+              "direction_deg": 194.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "16:00",
+          "echeance_h": 12,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 2.3,
+              "direction_deg": 257.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 9.4,
+              "direction_deg": 154.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 9.8,
+              "direction_deg": 151.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "17:00",
+          "echeance_h": 13,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 14.0,
+              "direction_deg": 216.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 11.8,
+              "direction_deg": 171.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 14.4,
+              "direction_deg": 125.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "18:00",
+          "echeance_h": 14,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 5.4,
+              "direction_deg": 285.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 11.9,
+              "direction_deg": 188.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 17.3,
+              "direction_deg": 151.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        }
+      ]
+    },
+    "kelonia": {
+      "nom": "Kélonia (atterrissage, bord de mer)",
+      "latitude_demandee": -21.1522,
+      "longitude_demandee": 55.2782,
+      "coordonnees_confirmees": true,
+      "note_coordonnees": "Fiche officielle FFVL (intranet.ffvl.fr/terrain/1279).",
+      "altitude_terrain_connue_m": 2,
+      "maille_arome_selectionnee": {
+        "maille_latitude": -21.149999999999874,
+        "maille_longitude": 55.27499999999872,
+        "maille_index": 988561,
+        "distance_km": 0.4122883339119756
+      },
+      "altitude_maille_modele": {
+        "altitude_maille_m": null,
+        "source_champ": null,
+        "disponible": false
+      },
+      "previsions_horaires": [
+        {
+          "heure_locale": "06:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 2,
+          "vent_kmh": 8.0,
+          "direction_deg": 0.0,
+          "direction_cardinale": "N",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 5.433879831805825,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 1,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": null,
+            "note_horaire": "non calculable : premiere heure de la fenetre, pas de cumul precedent telecharge (non estime)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 0.5032999459654093,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 2,
+            "endStep": 2,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "07:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 3,
+          "vent_kmh": 4.7,
+          "direction_deg": 71.0,
+          "direction_cardinale": "ENE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 3.270851375069469,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 2,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 7.003299945965409,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 3,
+            "endStep": 3,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "08:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 4,
+          "vent_kmh": 4.0,
+          "direction_deg": 151.0,
+          "direction_cardinale": "SSE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 1.8947003232315183,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 3,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 3.5032999459654093,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 4,
+            "endStep": 4,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "09:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 5,
+          "vent_kmh": 6.4,
+          "direction_deg": 181.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 2.9922925466671586,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 4,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 47.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.502599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 5,
+            "endStep": 5,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "10:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 6,
+          "vent_kmh": 25.9,
+          "direction_deg": 181.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 8.727459930814803,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 5,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 75.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 100.0025999667123,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 6,
+            "endStep": 6,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "11:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 7,
+          "vent_kmh": 17.6,
+          "direction_deg": 168.0,
+          "direction_cardinale": "SSE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 8.838824149221182,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 6,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 83.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 92.0025999667123,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 7,
+            "endStep": 7,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "12:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 8,
+          "vent_kmh": 22.4,
+          "direction_deg": 326.0,
+          "direction_cardinale": "NW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 3.922597296535969,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 7,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 66.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 99.0025999667123,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 8,
+            "endStep": 8,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "13:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 9,
+          "vent_kmh": 18.6,
+          "direction_deg": 310.0,
+          "direction_cardinale": "NW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 7.3524552546441555,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 8,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 84.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 97.0025999667123,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 9,
+            "endStep": 9,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "14:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 10,
+          "vent_kmh": 5.2,
+          "direction_deg": 305.0,
+          "direction_cardinale": "NW",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 6.3985285349190235,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 9,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 59.50329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 10,
+            "endStep": 10,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "15:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 11,
+          "vent_kmh": 13.4,
+          "direction_deg": 167.0,
+          "direction_cardinale": "SSE",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 4.6908283941447735,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 10,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 11.00329994596541,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 54.502599966712296,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 11,
+            "endStep": 11,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "16:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 12,
+          "vent_kmh": 34.2,
+          "direction_deg": 177.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 11.611347829923034,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 11,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 4.503299945965409,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 12,
+            "endStep": 12,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "17:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 13,
+          "vent_kmh": 33.6,
+          "direction_deg": 174.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 11.962526176124811,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 12,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 0.003299945965409279,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 13,
+            "endStep": 13,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        },
+        {
+          "heure_locale": "18:00",
+          "date_locale": "2026-12-18",
+          "echeance_h": 14,
+          "vent_kmh": 30.1,
+          "direction_deg": 178.0,
+          "direction_cardinale": "S",
+          "rafales": {
+            "disponible": true,
+            "valeur_brute": 11.60273290425539,
+            "unite_grib": "m s**-1",
+            "shortName": "max_i10fg",
+            "stepType": "max",
+            "startStep": 13,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": "nom_exact:max_i10fg"
+          },
+          "precipitations": {
+            "disponible": true,
+            "valeur_brute": 0.0,
+            "unite_grib": "kg m**-2",
+            "shortName": "tp",
+            "stepType": "accum",
+            "startStep": 0,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null,
+            "precipitations_horaire_mm": 0.0,
+            "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
+          },
+          "nebulosite_basse": {
+            "disponible": true,
+            "valeur_brute": 0.003299945965409279,
+            "unite_grib": "%",
+            "shortName": "lcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_moyenne": {
+            "disponible": true,
+            "valeur_brute": 0.002599966712296009,
+            "unite_grib": "%",
+            "shortName": "mcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          },
+          "nebulosite_haute": {
+            "disponible": true,
+            "valeur_brute": 0.0027999617159366608,
+            "unite_grib": "%",
+            "shortName": "hcc",
+            "stepType": "instant",
+            "startStep": 14,
+            "endStep": 14,
+            "ambigu": false,
+            "nb_candidats": 1,
+            "tous_les_candidats": null,
+            "methode_selection": null
+          }
+        }
+      ],
+      "profil_vertical_hp1": [
+        {
+          "heure_locale": "06:00",
+          "echeance_h": 2,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 10.7,
+              "direction_deg": 335.0,
+              "direction_cardinale": "NNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 9.6,
+              "direction_deg": 314.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.9,
+              "direction_deg": 183.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "07:00",
+          "echeance_h": 3,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 4.3,
+              "direction_deg": 286.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 4.8,
+              "direction_deg": 244.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 4.9,
+              "direction_deg": 238.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "08:00",
+          "echeance_h": 4,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 6.6,
+              "direction_deg": 209.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 3.5,
+              "direction_deg": 190.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.4,
+              "direction_deg": 148.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "09:00",
+          "echeance_h": 5,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 8.3,
+              "direction_deg": 172.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 11.5,
+              "direction_deg": 178.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.7,
+              "direction_deg": 160.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "10:00",
+          "echeance_h": 6,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 12.2,
+              "direction_deg": 197.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.8,
+              "direction_deg": 163.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.2,
+              "direction_deg": 140.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "11:00",
+          "echeance_h": 7,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 5.9,
+              "direction_deg": 11.0,
+              "direction_cardinale": "NNE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.8,
+              "direction_deg": 305.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.2,
+              "direction_deg": 237.0,
+              "direction_cardinale": "WSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "12:00",
+          "echeance_h": 8,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 7.8,
+              "direction_deg": 341.0,
+              "direction_cardinale": "NNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.6,
+              "direction_deg": 91.0,
+              "direction_cardinale": "E",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 4.4,
+              "direction_deg": 210.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "13:00",
+          "echeance_h": 9,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 9.8,
+              "direction_deg": 288.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.7,
+              "direction_deg": 12.0,
+              "direction_cardinale": "NNE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 8.0,
+              "direction_deg": 216.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "14:00",
+          "echeance_h": 10,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 10.8,
+              "direction_deg": 307.0,
+              "direction_cardinale": "NW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 6.1,
+              "direction_deg": 8.0,
+              "direction_cardinale": "N",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 6.5,
+              "direction_deg": 220.0,
+              "direction_cardinale": "SW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "15:00",
+          "echeance_h": 11,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 2.9,
+              "direction_deg": 43.0,
+              "direction_cardinale": "NE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 2.0,
+              "direction_deg": 296.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 7.9,
+              "direction_deg": 201.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "16:00",
+          "echeance_h": 12,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 2.5,
+              "direction_deg": 172.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.7,
+              "direction_deg": 141.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 9.4,
+              "direction_deg": 140.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "17:00",
+          "echeance_h": 13,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 11.1,
+              "direction_deg": 205.0,
+              "direction_cardinale": "SSW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 7.1,
+              "direction_deg": 186.0,
+              "direction_cardinale": "S",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 12.2,
+              "direction_deg": 146.0,
+              "direction_cardinale": "SE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        },
+        {
+          "heure_locale": "18:00",
+          "echeance_h": 14,
+          "niveaux": [
+            {
+              "altitude_m": 500,
+              "disponible": true,
+              "vent_kmh": 4.0,
+              "direction_deg": 267.0,
+              "direction_cardinale": "W",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 6.3,
+              "direction_deg": 291.0,
+              "direction_cardinale": "WNW",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
+              "altitude_m": 1500,
+              "disponible": true,
+              "vent_kmh": 17.2,
+              "direction_deg": 164.0,
+              "direction_cardinale": "SSE",
+              "source": "ws/wdir (champs directs GRIB)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "script_lola": {
+    "texte": "Bulletin meteo parapente pour Saint-Leu, 2026-12-18. Donnees issues du modele AROME Meteo-France, cycle 2026-12-18T00:00:00Z, soit 13.9 heures avant cette generation. A Colimaçons (décollage), vent prevu entre 1 et 15 km/h, secteur NW. A Jardin botanique (Mascarin, survol), vent prevu entre 2 et 16 km/h, secteur WNW. A Kélonia (atterrissage, bord de mer), vent prevu entre 4 et 34 km/h, secteur NW. Ceci est une prevision automatique, pas une autorisation de vol : verifiez toujours les conditions reelles sur place avant de decoller.",
+    "nb_mots": 82,
+    "duree_estimee_s": 33,
+    "note": "Genere deterministiquement a partir des champs du bulletin deja marques disponibles (aucun appel a un service payant, aucune donnee inventee). Toute phrase dont la source etait indisponible a ete omise."
+  }
+}
