@@ -4352,9 +4352,9 @@
     }
   },
   "script_lola": {
-    "texte": "Bulletin de 8 heures a midi, Saint-Leu. A Colimacons, vent entre 7 et 12 km/h, secteur WSW : le vent se renforce en matinee. Rafales jusqu'a 27 km/h. Nebulosite basse importante. Pas de pluie prevue. Verifiez les conditions reelles avant de voler.",
-    "nb_mots": 42,
-    "duree_estimee_s": 17,
-    "note": "Genere deterministiquement, limite au creneau 8h-12h au decollage de Colimacons (aucun appel a un service payant, aucune donnee inventee). Toute phrase dont la source etait indisponible a ete omise."
+    "texte": "Salut mes petits piafs ! Alors, qui c'est qui va voler aujourd'hui ? Ce matin, aux Colimacons, entre huit heures et midi, le vent soufflera de l'ouest-sud-ouest, entre 7 et 12 kilometres heure. Attention, il va se renforcer au fil de la matinee, avec des rafales pouvant atteindre 27 kilometres heure. Pas mal de nuages bas au programme, mais pas de pluie prevue ! Gardez un oeil sur les balises, soyez prudents et prenez soin de vos petites ailes ! Allez, gros bisous mes piafs, et a demain matin !",
+    "nb_mots": 90,
+    "duree_estimee_s": 41,
+    "note": "Genere deterministiquement, style presentatrice Lola, limite au creneau 8h-12h au decollage de Colimacons (aucun appel a un service payant, aucune donnee inventee). Introduction, touche d'humour du jour, rappel securite et conclusion sont du texte fixe/tournant choisi par jour de l'annee ; seules les phrases de donnees meteo proviennent du bulletin AROME. Toute phrase dont la source etait indisponible a ete omise."
   }
 }
