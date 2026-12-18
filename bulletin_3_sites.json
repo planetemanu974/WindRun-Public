@@ -4352,9 +4352,9 @@
     }
   },
   "script_lola": {
-    "texte": "Bulletin meteo parapente pour Saint-Leu, 2026-12-18. Donnees issues du modele AROME Meteo-France, cycle 2026-12-18T00:00:00Z, soit 13.9 heures avant cette generation. A Colimaçons (décollage), vent prevu entre 1 et 15 km/h, secteur NW. A Jardin botanique (Mascarin, survol), vent prevu entre 2 et 16 km/h, secteur WNW. A Kélonia (atterrissage, bord de mer), vent prevu entre 4 et 34 km/h, secteur NW. Ceci est une prevision automatique, pas une autorisation de vol : verifiez toujours les conditions reelles sur place avant de decoller.",
-    "nb_mots": 82,
-    "duree_estimee_s": 33,
-    "note": "Genere deterministiquement a partir des champs du bulletin deja marques disponibles (aucun appel a un service payant, aucune donnee inventee). Toute phrase dont la source etait indisponible a ete omise."
+    "texte": "Bulletin de 8 heures a midi, Saint-Leu. A Colimacons, vent entre 7 et 12 km/h, secteur WSW : le vent se renforce en matinee. Rafales jusqu'a 27 km/h. Nebulosite basse importante. Pas de pluie prevue. Verifiez les conditions reelles avant de voler.",
+    "nb_mots": 42,
+    "duree_estimee_s": 17,
+    "note": "Genere deterministiquement, limite au creneau 8h-12h au decollage de Colimacons (aucun appel a un service payant, aucune donnee inventee). Toute phrase dont la source etait indisponible a ete omise."
   }
 }
