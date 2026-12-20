@@ -6,8 +6,8 @@
     "debut_h": 8,
     "fin_h": 20
   },
-  "genere_le_utc": "2026-12-20T03:37:18.536925+00:00",
-  "fraicheur_heures": 9.6,
+  "genere_le_utc": "2026-12-20T04:22:09.464476+00:00",
+  "fraicheur_heures": 10.4,
   "note_fraicheur": "Ecart, en heures, entre l'heure de reference du cycle AROME utilise et l'heure de generation de ce bulletin. Le cycle utilise n'est pas forcement le plus recent possible : find_run_for_target() choisit le cycle le plus recent dont la publication reelle est confirmee par le serveur (verification HTTP), et retombe sinon sur un cycle plus ancien.",
   "avertissement": "Donnees de prevision automatique, a titre informatif uniquement. Ce bulletin ne constitue en aucun cas une autorisation de voler. Le vent a 10 m du modele ne represente pas necessairement le vent reel au decollage (effets de relief locaux non resolus a la resolution du modele, 2,5 km). Verifiez toujours les conditions reelles sur site avant toute decision de vol.",
   "reconnaissance_vent_altitude_hp": {
