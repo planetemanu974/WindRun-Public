@@ -1,12 +1,12 @@
 {
   "source": "Meteo-France — modele AROME Outre-Mer (domaine INDIEN, resolution 0.025 deg)",
-  "date_locale_cible": "2027-01-01",
-  "cycle_arome_utc": "2026-12-31T18:00:00Z",
+  "date_locale_cible": "2027-01-02",
+  "cycle_arome_utc": "2027-01-01T18:00:00Z",
   "echeances_utilisees": {
     "debut_h": 8,
     "fin_h": 20
   },
-  "genere_le_utc": "2027-01-01T01:40:05.773329+00:00",
+  "genere_le_utc": "2027-01-02T01:39:18.527482+00:00",
   "fraicheur_heures": 7.7,
   "note_fraicheur": "Ecart, en heures, entre l'heure de reference du cycle AROME utilise et l'heure de generation de ce bulletin. Le cycle utilise n'est pas forcement le plus recent possible : find_run_for_target() choisit le cycle le plus recent dont la publication reelle est confirmee par le serveur (verification HTTP), et retombe sinon sur un cycle plus ancien.",
   "avertissement": "Donnees de prevision automatique, a titre informatif uniquement. Ce bulletin ne constitue en aucun cas une autorisation de voler. Le vent a 10 m du modele ne represente pas necessairement le vent reel au decollage (effets de relief locaux non resolus a la resolution du modele, 2,5 km). Verifiez toujours les conditions reelles sur site avant toute decision de vol.",
@@ -207,14 +207,14 @@
       "previsions_horaires": [
         {
           "heure_locale": "06:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 8,
-          "vent_kmh": 8.9,
-          "direction_deg": 132.0,
-          "direction_cardinale": "SE",
+          "vent_kmh": 2.3,
+          "direction_deg": 122.0,
+          "direction_cardinale": "ESE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.360924746259116,
+            "valeur_brute": 5.129914942663163,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -242,7 +242,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 44.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -282,14 +282,14 @@
         },
         {
           "heure_locale": "07:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 9,
-          "vent_kmh": 4.3,
-          "direction_deg": 123.0,
-          "direction_cardinale": "ESE",
+          "vent_kmh": 1.9,
+          "direction_deg": 5.0,
+          "direction_cardinale": "N",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.846684559248388,
+            "valeur_brute": 1.9322722372598946,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -317,7 +317,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 7.003299945965409,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -357,14 +357,14 @@
         },
         {
           "heure_locale": "08:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 10,
-          "vent_kmh": 2.8,
-          "direction_deg": 202.0,
-          "direction_cardinale": "SSW",
+          "vent_kmh": 3.7,
+          "direction_deg": 290.0,
+          "direction_cardinale": "WNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 1.7924174736253917,
+            "valeur_brute": 2.052665431983769,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -392,7 +392,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 0.5032999459654093,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -432,14 +432,14 @@
         },
         {
           "heure_locale": "09:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 11,
-          "vent_kmh": 6.9,
-          "direction_deg": 250.0,
-          "direction_cardinale": "WSW",
+          "vent_kmh": 10.9,
+          "direction_deg": 314.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.289080880582333,
+            "valeur_brute": 6.369743957649916,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -467,7 +467,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 69.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -507,14 +507,14 @@
         },
         {
           "heure_locale": "10:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 12,
-          "vent_kmh": 10.0,
-          "direction_deg": 260.0,
-          "direction_cardinale": "W",
+          "vent_kmh": 12.6,
+          "direction_deg": 312.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 5.723832052201033,
+            "valeur_brute": 7.440908245742321,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -542,7 +542,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -582,14 +582,14 @@
         },
         {
           "heure_locale": "11:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 13,
-          "vent_kmh": 14.3,
-          "direction_deg": 277.0,
+          "vent_kmh": 9.2,
+          "direction_deg": 279.0,
           "direction_cardinale": "W",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 7.5835168194025755,
+            "valeur_brute": 7.673530288040638,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -617,7 +617,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 98.50329994596541,
+            "valeur_brute": 6.003299945965409,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -657,14 +657,14 @@
         },
         {
           "heure_locale": "12:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 14,
-          "vent_kmh": 16.6,
-          "direction_deg": 272.0,
+          "vent_kmh": 9.8,
+          "direction_deg": 262.0,
           "direction_cardinale": "W",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 8.759601431898773,
+            "valeur_brute": 5.357650749385357,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -677,7 +677,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.0078125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -687,12 +687,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.01,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 10.00329994596541,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -705,7 +705,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 0.502599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -732,14 +732,14 @@
         },
         {
           "heure_locale": "13:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 15,
-          "vent_kmh": 15.7,
-          "direction_deg": 274.0,
+          "vent_kmh": 10.1,
+          "direction_deg": 279.0,
           "direction_cardinale": "W",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 8.271178791299462,
+            "valeur_brute": 6.337930075824261,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -752,7 +752,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.046875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -762,12 +762,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.04,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 47.00329994596541,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -807,14 +807,14 @@
         },
         {
           "heure_locale": "14:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 16,
-          "vent_kmh": 11.9,
-          "direction_deg": 268.0,
-          "direction_cardinale": "W",
+          "vent_kmh": 22.1,
+          "direction_deg": 346.0,
+          "direction_cardinale": "NNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 7.969900144264102,
+            "valeur_brute": 12.013144597411156,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -827,7 +827,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.3203125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -837,12 +837,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.27,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 2.5032999459654093,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -855,7 +855,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 20.002599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -882,14 +882,14 @@
         },
         {
           "heure_locale": "15:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 17,
-          "vent_kmh": 5.5,
-          "direction_deg": 5.0,
-          "direction_cardinale": "N",
+          "vent_kmh": 21.7,
+          "direction_deg": 349.0,
+          "direction_cardinale": "NNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.898182239383459,
+            "valeur_brute": 11.978804716840386,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -902,7 +902,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 4.1171875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -912,12 +912,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 3.8,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 1.0032999459654093,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -930,7 +930,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -957,14 +957,14 @@
         },
         {
           "heure_locale": "16:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 18,
-          "vent_kmh": 8.1,
-          "direction_deg": 4.0,
-          "direction_cardinale": "N",
+          "vent_kmh": 20.2,
+          "direction_deg": 344.0,
+          "direction_cardinale": "NNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.417528597638011,
+            "valeur_brute": 11.763249266892672,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -977,7 +977,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 5.1484375,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -987,12 +987,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 1.03,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 2.0032999459654093,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1005,7 +1005,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 98.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -1032,14 +1032,14 @@
         },
         {
           "heure_locale": "17:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 19,
-          "vent_kmh": 4.6,
-          "direction_deg": 343.0,
-          "direction_cardinale": "NNW",
+          "vent_kmh": 22.1,
+          "direction_deg": 9.0,
+          "direction_cardinale": "N",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.7525322288274765,
+            "valeur_brute": 11.634644962847233,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1052,7 +1052,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 7.375,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -1062,12 +1062,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 2.23,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 99.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1080,7 +1080,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -1107,14 +1107,14 @@
         },
         {
           "heure_locale": "18:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 20,
-          "vent_kmh": 3.9,
-          "direction_deg": 300.0,
-          "direction_cardinale": "WNW",
+          "vent_kmh": 24.9,
+          "direction_deg": 25.0,
+          "direction_cardinale": "NNE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.4963449705392122,
+            "valeur_brute": 12.418836906552315,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1127,7 +1127,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 10.5546875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -1137,12 +1137,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 3.18,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1155,7 +1155,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -1189,25 +1189,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 10.1,
-              "direction_deg": 171.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 28.0,
+              "direction_deg": 9.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 3.1,
-              "direction_deg": 179.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 22.6,
+              "direction_deg": 348.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 3.5,
-              "direction_deg": 148.0,
-              "direction_cardinale": "SSE",
+              "vent_kmh": 16.8,
+              "direction_deg": 328.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1219,25 +1219,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 4.0,
-              "direction_deg": 170.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 26.7,
+              "direction_deg": 4.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 3.7,
-              "direction_deg": 199.0,
-              "direction_cardinale": "SSW",
+              "vent_kmh": 23.3,
+              "direction_deg": 351.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 3.9,
-              "direction_deg": 141.0,
-              "direction_cardinale": "SE",
+              "vent_kmh": 17.5,
+              "direction_deg": 327.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1249,25 +1249,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 2.2,
-              "direction_deg": 159.0,
-              "direction_cardinale": "SSE",
+              "vent_kmh": 29.8,
+              "direction_deg": 7.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 1.9,
-              "direction_deg": 280.0,
-              "direction_cardinale": "W",
+              "vent_kmh": 25.6,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 0.9,
-              "direction_deg": 63.0,
-              "direction_cardinale": "ENE",
+              "vent_kmh": 18.6,
+              "direction_deg": 329.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1279,25 +1279,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 3.6,
-              "direction_deg": 33.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 29.7,
+              "direction_deg": 8.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 2.9,
-              "direction_deg": 345.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 22.8,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 3.5,
-              "direction_deg": 4.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 17.5,
+              "direction_deg": 327.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1309,25 +1309,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 8.1,
-              "direction_deg": 340.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 31.7,
+              "direction_deg": 10.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 3.2,
-              "direction_deg": 47.0,
-              "direction_cardinale": "NE",
+              "vent_kmh": 20.5,
+              "direction_deg": 350.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 1.5,
-              "direction_deg": 49.0,
-              "direction_cardinale": "NE",
+              "vent_kmh": 15.8,
+              "direction_deg": 320.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1339,25 +1339,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 15.6,
-              "direction_deg": 339.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 27.0,
+              "direction_deg": 1.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 8.7,
-              "direction_deg": 44.0,
-              "direction_cardinale": "NE",
+              "vent_kmh": 21.5,
+              "direction_deg": 360.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 5.0,
-              "direction_deg": 117.0,
-              "direction_cardinale": "ESE",
+              "vent_kmh": 16.3,
+              "direction_deg": 331.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1369,25 +1369,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 21.6,
-              "direction_deg": 316.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 23.6,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 12.9,
-              "direction_deg": 345.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 22.8,
+              "direction_deg": 2.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 14.5,
-              "direction_deg": 77.0,
-              "direction_cardinale": "ENE",
+              "vent_kmh": 18.0,
+              "direction_deg": 345.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1399,25 +1399,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 20.5,
-              "direction_deg": 323.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 20.8,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 16.4,
-              "direction_deg": 357.0,
+              "vent_kmh": 16.5,
+              "direction_deg": 5.0,
               "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 20.3,
-              "direction_deg": 74.0,
-              "direction_cardinale": "ENE",
+              "vent_kmh": 13.7,
+              "direction_deg": 351.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1429,25 +1429,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 16.3,
-              "direction_deg": 307.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 24.6,
+              "direction_deg": 15.0,
+              "direction_cardinale": "NNE",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 20.6,
-              "direction_deg": 341.0,
+              "vent_kmh": 10.9,
+              "direction_deg": 328.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 23.0,
-              "direction_deg": 0.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 9.4,
+              "direction_deg": 328.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1459,25 +1459,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.4,
-              "direction_deg": 327.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 24.0,
+              "direction_deg": 14.0,
+              "direction_cardinale": "NNE",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 15.5,
-              "direction_deg": 353.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 12.9,
+              "direction_deg": 320.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 19.3,
-              "direction_deg": 2.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 9.1,
+              "direction_deg": 300.0,
+              "direction_cardinale": "WNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1489,25 +1489,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.9,
-              "direction_deg": 341.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 19.8,
+              "direction_deg": 15.0,
+              "direction_cardinale": "NNE",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 16.6,
-              "direction_deg": 354.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 9.9,
+              "direction_deg": 313.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 6.7,
-              "direction_deg": 22.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 8.3,
+              "direction_deg": 286.0,
+              "direction_cardinale": "WNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1519,25 +1519,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.4,
-              "direction_deg": 344.0,
+              "vent_kmh": 10.2,
+              "direction_deg": 338.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 12.3,
-              "direction_deg": 36.0,
-              "direction_cardinale": "NE",
+              "vent_kmh": 10.2,
+              "direction_deg": 313.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 10.1,
-              "direction_deg": 76.0,
-              "direction_cardinale": "ENE",
+              "vent_kmh": 7.4,
+              "direction_deg": 287.0,
+              "direction_cardinale": "WNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1549,25 +1549,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 11.2,
-              "direction_deg": 340.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 3.2,
+              "direction_deg": 321.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 3.0,
-              "direction_deg": 43.0,
-              "direction_cardinale": "NE",
+              "vent_kmh": 10.3,
+              "direction_deg": 311.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 13.9,
-              "direction_deg": 3.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 10.6,
+              "direction_deg": 290.0,
+              "direction_cardinale": "WNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -1595,14 +1595,14 @@
       "previsions_horaires": [
         {
           "heure_locale": "06:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 8,
-          "vent_kmh": 7.8,
-          "direction_deg": 92.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 7.5,
+          "direction_deg": 103.0,
+          "direction_cardinale": "ESE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.142174746259116,
+            "valeur_brute": 3.739289942663163,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1630,7 +1630,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 21.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1670,14 +1670,14 @@
         },
         {
           "heure_locale": "07:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 9,
-          "vent_kmh": 3.7,
-          "direction_deg": 85.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 3.1,
+          "direction_deg": 78.0,
+          "direction_cardinale": "ENE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.346684559248388,
+            "valeur_brute": 3.2525847372598946,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1705,7 +1705,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 17.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1745,14 +1745,14 @@
         },
         {
           "heure_locale": "08:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 10,
-          "vent_kmh": 2.9,
-          "direction_deg": 231.0,
-          "direction_cardinale": "SW",
+          "vent_kmh": 3.6,
+          "direction_deg": 211.0,
+          "direction_cardinale": "SSW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 2.2221049736253917,
+            "valeur_brute": 2.372977931983769,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1780,7 +1780,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 10.50329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1820,14 +1820,14 @@
         },
         {
           "heure_locale": "09:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 11,
-          "vent_kmh": 6.7,
-          "direction_deg": 256.0,
-          "direction_cardinale": "WSW",
+          "vent_kmh": 7.5,
+          "direction_deg": 221.0,
+          "direction_cardinale": "SW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.281268380582333,
+            "valeur_brute": 4.557243957649916,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1855,7 +1855,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 19.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1895,14 +1895,14 @@
         },
         {
           "heure_locale": "10:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 12,
-          "vent_kmh": 8.7,
-          "direction_deg": 269.0,
-          "direction_cardinale": "W",
+          "vent_kmh": 10.5,
+          "direction_deg": 212.0,
+          "direction_cardinale": "SSW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 5.442582052201033,
+            "valeur_brute": 5.925283245742321,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -1930,7 +1930,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 26.50329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -1970,14 +1970,14 @@
         },
         {
           "heure_locale": "11:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 13,
-          "vent_kmh": 12.2,
-          "direction_deg": 286.0,
-          "direction_cardinale": "WNW",
+          "vent_kmh": 11.2,
+          "direction_deg": 226.0,
+          "direction_cardinale": "SW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 6.9585168194025755,
+            "valeur_brute": 6.368842788040638,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2005,7 +2005,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 66.50329994596541,
+            "valeur_brute": 0.5032999459654093,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2045,14 +2045,14 @@
         },
         {
           "heure_locale": "12:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 14,
-          "vent_kmh": 13.4,
-          "direction_deg": 286.0,
-          "direction_cardinale": "WNW",
+          "vent_kmh": 13.9,
+          "direction_deg": 221.0,
+          "direction_cardinale": "SW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 7.798663931898773,
+            "valeur_brute": 7.568588249385357,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2065,7 +2065,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.0078125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2075,12 +2075,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.01,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 5.003299945965409,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2120,14 +2120,14 @@
         },
         {
           "heure_locale": "13:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 15,
-          "vent_kmh": 13.1,
-          "direction_deg": 289.0,
-          "direction_cardinale": "WNW",
+          "vent_kmh": 13.4,
+          "direction_deg": 202.0,
+          "direction_cardinale": "SSW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 7.552428791299462,
+            "valeur_brute": 8.26761757582426,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2140,7 +2140,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.2421875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2150,12 +2150,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.23,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 14.00329994596541,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2195,14 +2195,14 @@
         },
         {
           "heure_locale": "14:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 16,
-          "vent_kmh": 8.6,
-          "direction_deg": 307.0,
-          "direction_cardinale": "NW",
+          "vent_kmh": 27.6,
+          "direction_deg": 302.0,
+          "direction_cardinale": "WNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 6.618337644264102,
+            "valeur_brute": 13.349082097411156,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2215,7 +2215,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.4296875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2225,12 +2225,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.19,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2243,7 +2243,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 56.002599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -2270,14 +2270,14 @@
         },
         {
           "heure_locale": "15:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 17,
-          "vent_kmh": 3.2,
-          "direction_deg": 91.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 25.8,
+          "direction_deg": 299.0,
+          "direction_cardinale": "WNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 5.218494739383459,
+            "valeur_brute": 13.220992216840386,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2290,7 +2290,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 3.296875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2300,12 +2300,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 2.87,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.5032999459654093,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2318,7 +2318,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -2345,14 +2345,14 @@
         },
         {
           "heure_locale": "16:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 18,
-          "vent_kmh": 3.4,
-          "direction_deg": 310.0,
-          "direction_cardinale": "NW",
+          "vent_kmh": 26.6,
+          "direction_deg": 296.0,
+          "direction_cardinale": "WNW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 1.612841097638011,
+            "valeur_brute": 12.778874266892672,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2365,7 +2365,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 5.3046875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2375,12 +2375,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 2.01,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2393,7 +2393,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 11.002599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -2420,14 +2420,14 @@
         },
         {
           "heure_locale": "17:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 19,
-          "vent_kmh": 1.2,
-          "direction_deg": 354.0,
-          "direction_cardinale": "N",
+          "vent_kmh": 22.1,
+          "direction_deg": 305.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 1.8306572288274765,
+            "valeur_brute": 12.564332462847233,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2440,7 +2440,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 6.875,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2450,12 +2450,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 1.57,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2468,7 +2468,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -2495,14 +2495,14 @@
         },
         {
           "heure_locale": "18:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 20,
-          "vent_kmh": 4.5,
-          "direction_deg": 358.0,
-          "direction_cardinale": "N",
+          "vent_kmh": 14.7,
+          "direction_deg": 318.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 2.8166574705392122,
+            "valeur_brute": 10.395399406552315,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -2515,7 +2515,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 8.59375,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -2525,12 +2525,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 1.72,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 99.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -2543,7 +2543,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -2577,25 +2577,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 9.6,
-              "direction_deg": 174.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 2.0,
+              "direction_deg": 7.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 5.3,
-              "direction_deg": 181.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 27.6,
+              "direction_deg": 360.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 2.9,
-              "direction_deg": 169.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 24.0,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2607,25 +2607,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 5.1,
-              "direction_deg": 160.0,
-              "direction_cardinale": "SSE",
+              "vent_kmh": 7.4,
+              "direction_deg": 342.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 4.4,
-              "direction_deg": 179.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 27.7,
+              "direction_deg": 357.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 4.0,
-              "direction_deg": 173.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 22.8,
+              "direction_deg": 348.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2637,25 +2637,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 3.1,
-              "direction_deg": 172.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 12.9,
+              "direction_deg": 349.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 1.8,
-              "direction_deg": 264.0,
-              "direction_cardinale": "W",
+              "vent_kmh": 29.3,
+              "direction_deg": 359.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 1.6,
-              "direction_deg": 238.0,
-              "direction_cardinale": "WSW",
+              "vent_kmh": 24.2,
+              "direction_deg": 350.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2667,25 +2667,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 2.2,
-              "direction_deg": 18.0,
-              "direction_cardinale": "NNE",
-              "source": "ws/wdir (champs directs GRIB)"
-            },
-            {
-              "altitude_m": 1000,
-              "disponible": true,
-              "vent_kmh": 3.0,
+              "vent_kmh": 17.5,
               "direction_deg": 344.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 29.9,
+              "direction_deg": 2.0,
+              "direction_cardinale": "N",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 3.3,
-              "direction_deg": 302.0,
-              "direction_cardinale": "WNW",
+              "vent_kmh": 24.4,
+              "direction_deg": 352.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2697,25 +2697,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 6.5,
-              "direction_deg": 314.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 16.1,
+              "direction_deg": 343.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 7.5,
-              "direction_deg": 11.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 29.6,
+              "direction_deg": 4.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 1.7,
-              "direction_deg": 297.0,
-              "direction_cardinale": "WNW",
+              "vent_kmh": 23.0,
+              "direction_deg": 352.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2727,25 +2727,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.7,
-              "direction_deg": 323.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 7.1,
+              "direction_deg": 340.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 13.1,
-              "direction_deg": 7.0,
+              "vent_kmh": 27.7,
+              "direction_deg": 4.0,
               "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 2.1,
-              "direction_deg": 30.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 21.6,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2757,25 +2757,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 15.8,
-              "direction_deg": 303.0,
-              "direction_cardinale": "WNW",
+              "vent_kmh": 3.7,
+              "direction_deg": 331.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 12.0,
-              "direction_deg": 338.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 26.6,
+              "direction_deg": 2.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 9.8,
-              "direction_deg": 22.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 22.9,
+              "direction_deg": 359.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2787,25 +2787,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 17.8,
-              "direction_deg": 308.0,
+              "vent_kmh": 2.8,
+              "direction_deg": 315.0,
               "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 21.0,
-              "direction_deg": 338.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 22.1,
+              "direction_deg": 360.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 16.3,
-              "direction_deg": 29.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 22.6,
+              "direction_deg": 8.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2817,25 +2817,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.3,
-              "direction_deg": 310.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 27.6,
+              "direction_deg": 342.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 13.9,
-              "direction_deg": 319.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 20.2,
+              "direction_deg": 351.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 19.0,
-              "direction_deg": 336.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 11.7,
+              "direction_deg": 10.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2847,25 +2847,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.7,
-              "direction_deg": 325.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 25.6,
+              "direction_deg": 341.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 15.3,
-              "direction_deg": 332.0,
+              "vent_kmh": 19.1,
+              "direction_deg": 347.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 16.8,
-              "direction_deg": 355.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 9.6,
+              "direction_deg": 340.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2877,25 +2877,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.4,
-              "direction_deg": 350.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 24.9,
+              "direction_deg": 336.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 15.3,
-              "direction_deg": 341.0,
+              "vent_kmh": 16.7,
+              "direction_deg": 347.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 16.2,
-              "direction_deg": 8.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 5.6,
+              "direction_deg": 322.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2907,8 +2907,8 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.0,
-              "direction_deg": 345.0,
+              "vent_kmh": 18.7,
+              "direction_deg": 340.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
@@ -2916,16 +2916,16 @@
               "altitude_m": 1000,
               "disponible": true,
               "vent_kmh": 14.2,
-              "direction_deg": 355.0,
-              "direction_cardinale": "N",
+              "direction_deg": 336.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 11.7,
-              "direction_deg": 32.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 3.7,
+              "direction_deg": 304.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2937,25 +2937,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.5,
-              "direction_deg": 335.0,
+              "vent_kmh": 8.7,
+              "direction_deg": 328.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 6.9,
-              "direction_deg": 9.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 10.3,
+              "direction_deg": 332.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 5.5,
-              "direction_deg": 27.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 7.4,
+              "direction_deg": 314.0,
+              "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -2983,14 +2983,14 @@
       "previsions_horaires": [
         {
           "heure_locale": "06:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 8,
-          "vent_kmh": 10.6,
-          "direction_deg": 103.0,
-          "direction_cardinale": "ESE",
+          "vent_kmh": 8.0,
+          "direction_deg": 127.0,
+          "direction_cardinale": "SE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 5.439049746259116,
+            "valeur_brute": 3.075227442663163,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3018,7 +3018,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 70.50329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3058,14 +3058,14 @@
         },
         {
           "heure_locale": "07:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 9,
-          "vent_kmh": 4.1,
-          "direction_deg": 99.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 2.0,
+          "direction_deg": 113.0,
+          "direction_cardinale": "ESE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.995122059248388,
+            "valeur_brute": 2.9635222372598946,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3093,7 +3093,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 96.50329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3133,14 +3133,14 @@
         },
         {
           "heure_locale": "08:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 10,
-          "vent_kmh": 3.6,
-          "direction_deg": 100.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 2.0,
+          "direction_deg": 147.0,
+          "direction_cardinale": "SSE",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 2.0892924736253917,
+            "valeur_brute": 1.115165431983769,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3168,7 +3168,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 11.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3208,14 +3208,14 @@
         },
         {
           "heure_locale": "09:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 11,
-          "vent_kmh": 1.6,
-          "direction_deg": 40.0,
-          "direction_cardinale": "NE",
+          "vent_kmh": 8.1,
+          "direction_deg": 178.0,
+          "direction_cardinale": "S",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 1.2500183805823326,
+            "valeur_brute": 2.9478689576499164,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3283,14 +3283,14 @@
         },
         {
           "heure_locale": "10:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 12,
-          "vent_kmh": 3.4,
-          "direction_deg": 9.0,
-          "direction_cardinale": "N",
+          "vent_kmh": 21.4,
+          "direction_deg": 175.0,
+          "direction_cardinale": "S",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 1.3800820522010326,
+            "valeur_brute": 8.011220745742321,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3358,14 +3358,14 @@
         },
         {
           "heure_locale": "11:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 13,
-          "vent_kmh": 9.3,
-          "direction_deg": 331.0,
-          "direction_cardinale": "NNW",
+          "vent_kmh": 23.5,
+          "direction_deg": 179.0,
+          "direction_cardinale": "S",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.5210168194025755,
+            "valeur_brute": 8.736030288040638,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3393,7 +3393,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 4.503299945965409,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3433,14 +3433,14 @@
         },
         {
           "heure_locale": "12:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 14,
-          "vent_kmh": 15.4,
-          "direction_deg": 321.0,
-          "direction_cardinale": "NW",
+          "vent_kmh": 19.0,
+          "direction_deg": 177.0,
+          "direction_cardinale": "S",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 5.650226431898773,
+            "valeur_brute": 9.006088249385357,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3453,7 +3453,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.0078125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3463,12 +3463,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.01,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3508,14 +3508,14 @@
         },
         {
           "heure_locale": "13:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 15,
-          "vent_kmh": 19.7,
-          "direction_deg": 311.0,
+          "vent_kmh": 7.5,
+          "direction_deg": 322.0,
           "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 7.146178791299462,
+            "valeur_brute": 7.392617575824261,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3528,7 +3528,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.0078125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3543,7 +3543,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 99.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3556,7 +3556,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 1.502599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3583,14 +3583,14 @@
         },
         {
           "heure_locale": "14:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 16,
-          "vent_kmh": 13.2,
-          "direction_deg": 331.0,
-          "direction_cardinale": "NNW",
+          "vent_kmh": 40.8,
+          "direction_deg": 313.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 6.883962644264102,
+            "valeur_brute": 14.044394597411156,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3603,7 +3603,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.0078125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3618,7 +3618,7 @@
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3631,7 +3631,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 7.002599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3658,14 +3658,14 @@
         },
         {
           "heure_locale": "15:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 17,
-          "vent_kmh": 12.8,
-          "direction_deg": 83.0,
-          "direction_cardinale": "E",
+          "vent_kmh": 41.0,
+          "direction_deg": 309.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.671619739383459,
+            "valeur_brute": 13.752242216840386,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3678,7 +3678,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.53125,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3688,12 +3688,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.52,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3706,7 +3706,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3733,14 +3733,14 @@
         },
         {
           "heure_locale": "16:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 18,
-          "vent_kmh": 7.3,
-          "direction_deg": 73.0,
-          "direction_cardinale": "ENE",
+          "vent_kmh": 41.1,
+          "direction_deg": 310.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 4.972216097638011,
+            "valeur_brute": 14.122624266892672,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3753,7 +3753,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.765625,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3763,12 +3763,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.23,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3781,7 +3781,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 83.5025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3808,14 +3808,14 @@
         },
         {
           "heure_locale": "17:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 19,
-          "vent_kmh": 7.9,
-          "direction_deg": 72.0,
-          "direction_cardinale": "ENE",
+          "vent_kmh": 39.1,
+          "direction_deg": 319.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.0728447288274765,
+            "valeur_brute": 13.806519962847233,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3828,7 +3828,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 0.890625,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3838,12 +3838,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.12,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 100.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3856,7 +3856,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 33.002599966712296,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3883,14 +3883,14 @@
         },
         {
           "heure_locale": "18:00",
-          "date_locale": "2027-01-01",
+          "date_locale": "2027-01-02",
           "echeance_h": 20,
-          "vent_kmh": 6.7,
-          "direction_deg": 48.0,
-          "direction_cardinale": "NE",
+          "vent_kmh": 41.2,
+          "direction_deg": 321.0,
+          "direction_cardinale": "NW",
           "rafales": {
             "disponible": true,
-            "valeur_brute": 3.8713449705392122,
+            "valeur_brute": 14.223524406552315,
             "unite_grib": "m s**-1",
             "shortName": "max_i10fg",
             "stepType": "max",
@@ -3903,7 +3903,7 @@
           },
           "precipitations": {
             "disponible": true,
-            "valeur_brute": 1.4765625,
+            "valeur_brute": 0.0,
             "unite_grib": "kg m**-2",
             "shortName": "tp",
             "stepType": "accum",
@@ -3913,12 +3913,12 @@
             "nb_candidats": 1,
             "tous_les_candidats": null,
             "methode_selection": null,
-            "precipitations_horaire_mm": 0.59,
+            "precipitations_horaire_mm": 0.0,
             "note_horaire": "difference entre deux cumuls GRIB successifs (confirme cumulatif par audit)."
           },
           "nebulosite_basse": {
             "disponible": true,
-            "valeur_brute": 72.00329994596541,
+            "valeur_brute": 0.003299945965409279,
             "unite_grib": "%",
             "shortName": "lcc",
             "stepType": "instant",
@@ -3931,7 +3931,7 @@
           },
           "nebulosite_moyenne": {
             "disponible": true,
-            "valeur_brute": 100.0025999667123,
+            "valeur_brute": 0.002599966712296009,
             "unite_grib": "%",
             "shortName": "mcc",
             "stepType": "instant",
@@ -3965,25 +3965,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 11.2,
-              "direction_deg": 192.0,
-              "direction_cardinale": "SSW",
+              "vent_kmh": 8.3,
+              "direction_deg": 171.0,
+              "direction_cardinale": "S",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 13.1,
-              "direction_deg": 190.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 25.5,
+              "direction_deg": 8.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 3.3,
-              "direction_deg": 204.0,
-              "direction_cardinale": "SSW",
+              "vent_kmh": 28.0,
+              "direction_deg": 359.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -3995,25 +3995,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 7.4,
-              "direction_deg": 170.0,
-              "direction_cardinale": "S",
+              "vent_kmh": 2.6,
+              "direction_deg": 193.0,
+              "direction_cardinale": "SSW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 6.9,
-              "direction_deg": 166.0,
-              "direction_cardinale": "SSE",
+              "vent_kmh": 24.7,
+              "direction_deg": 2.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 1.4,
-              "direction_deg": 246.0,
-              "direction_cardinale": "WSW",
+              "vent_kmh": 27.9,
+              "direction_deg": 359.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4025,25 +4025,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 4.9,
-              "direction_deg": 196.0,
-              "direction_cardinale": "SSW",
+              "vent_kmh": 2.0,
+              "direction_deg": 263.0,
+              "direction_cardinale": "W",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 1.1,
-              "direction_deg": 160.0,
-              "direction_cardinale": "SSE",
+              "vent_kmh": 29.1,
+              "direction_deg": 1.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 2.5,
-              "direction_deg": 296.0,
-              "direction_cardinale": "WNW",
+              "vent_kmh": 28.9,
+              "direction_deg": 358.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4055,24 +4055,24 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 2.9,
-              "direction_deg": 221.0,
-              "direction_cardinale": "SW",
-              "source": "ws/wdir (champs directs GRIB)"
-            },
-            {
-              "altitude_m": 1000,
-              "disponible": true,
-              "vent_kmh": 6.2,
+              "vent_kmh": 12.2,
               "direction_deg": 322.0,
               "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
+              "altitude_m": 1000,
+              "disponible": true,
+              "vent_kmh": 31.3,
+              "direction_deg": 1.0,
+              "direction_cardinale": "N",
+              "source": "ws/wdir (champs directs GRIB)"
+            },
+            {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 1.9,
-              "direction_deg": 352.0,
+              "vent_kmh": 29.4,
+              "direction_deg": 357.0,
               "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
@@ -4085,25 +4085,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 6.2,
-              "direction_deg": 287.0,
-              "direction_cardinale": "WNW",
+              "vent_kmh": 14.7,
+              "direction_deg": 335.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 10.9,
-              "direction_deg": 328.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 34.0,
+              "direction_deg": 3.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 4.8,
-              "direction_deg": 20.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 28.8,
+              "direction_deg": 0.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4115,25 +4115,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.1,
-              "direction_deg": 317.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 4.1,
+              "direction_deg": 301.0,
+              "direction_cardinale": "WNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 14.0,
-              "direction_deg": 336.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 28.8,
+              "direction_deg": 4.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 7.4,
-              "direction_deg": 12.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 25.5,
+              "direction_deg": 5.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4145,24 +4145,24 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 15.9,
-              "direction_deg": 313.0,
+              "vent_kmh": 4.0,
+              "direction_deg": 315.0,
               "direction_cardinale": "NW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 15.5,
-              "direction_deg": 317.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 27.2,
+              "direction_deg": 359.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 13.5,
-              "direction_deg": 3.0,
+              "vent_kmh": 27.5,
+              "direction_deg": 7.0,
               "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
@@ -4175,24 +4175,24 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 19.7,
-              "direction_deg": 306.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 26.6,
+              "direction_deg": 340.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 19.0,
-              "direction_deg": 339.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 29.1,
+              "direction_deg": 1.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 14.3,
-              "direction_deg": 23.0,
+              "vent_kmh": 24.2,
+              "direction_deg": 12.0,
               "direction_cardinale": "NNE",
               "source": "ws/wdir (champs directs GRIB)"
             }
@@ -4205,25 +4205,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.7,
-              "direction_deg": 318.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 38.1,
+              "direction_deg": 342.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 14.3,
-              "direction_deg": 314.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 26.6,
+              "direction_deg": 357.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 15.2,
-              "direction_deg": 345.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 13.3,
+              "direction_deg": 353.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4235,25 +4235,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.0,
-              "direction_deg": 316.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 37.6,
+              "direction_deg": 342.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 16.6,
-              "direction_deg": 307.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 28.0,
+              "direction_deg": 358.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 14.4,
-              "direction_deg": 342.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 16.5,
+              "direction_deg": 355.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4265,25 +4265,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.4,
-              "direction_deg": 313.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 37.8,
+              "direction_deg": 341.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 13.3,
-              "direction_deg": 320.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 24.4,
+              "direction_deg": 358.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 19.9,
-              "direction_deg": 4.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 12.3,
+              "direction_deg": 344.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4295,25 +4295,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 13.9,
-              "direction_deg": 323.0,
-              "direction_cardinale": "NW",
+              "vent_kmh": 36.9,
+              "direction_deg": 347.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 18.1,
-              "direction_deg": 341.0,
+              "vent_kmh": 24.9,
+              "direction_deg": 348.0,
               "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 14.0,
-              "direction_deg": 1.0,
-              "direction_cardinale": "N",
+              "vent_kmh": 8.9,
+              "direction_deg": 346.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4325,25 +4325,25 @@
             {
               "altitude_m": 500,
               "disponible": true,
-              "vent_kmh": 12.8,
-              "direction_deg": 329.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 38.2,
+              "direction_deg": 354.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1000,
               "disponible": true,
-              "vent_kmh": 15.3,
-              "direction_deg": 333.0,
-              "direction_cardinale": "NNW",
+              "vent_kmh": 24.3,
+              "direction_deg": 356.0,
+              "direction_cardinale": "N",
               "source": "ws/wdir (champs directs GRIB)"
             },
             {
               "altitude_m": 1500,
               "disponible": true,
-              "vent_kmh": 9.2,
-              "direction_deg": 22.0,
-              "direction_cardinale": "NNE",
+              "vent_kmh": 14.1,
+              "direction_deg": 339.0,
+              "direction_cardinale": "NNW",
               "source": "ws/wdir (champs directs GRIB)"
             }
           ]
@@ -4352,9 +4352,9 @@
     }
   },
   "script_lola": {
-    "texte": "Salut mes petits piafs ! Alors, le ciel vous appelle, vous repondez ? Ce matin, aux Colimacons, entre huit heures et midi, le vent soufflera de l'ouest, entre 3 et 17 kilometres heure. Attention, il va se renforcer au fil de la matinee, avec des rafales pouvant atteindre 32 kilometres heure. Pas mal de nuages bas au programme, mais pas de pluie prevue ! Gardez un oeil sur les balises, soyez prudents et prenez soin de vos petites ailes ! Allez, gros bisous mes piafs, et a demain matin !",
-    "nb_mots": 90,
-    "duree_estimee_s": 41,
+    "texte": "Salut mes petits piafs ! Alors, qui c'est qui va voler aujourd'hui ? Ce matin, aux Colimacons, entre huit heures et midi, le vent soufflera du nord-ouest, entre 4 et 13 kilometres heure. Attention, il va se renforcer au fil de la matinee, avec des rafales pouvant atteindre 28 kilometres heure. Ciel plutot degage, et pas de pluie a l'horizon ! Gardez un oeil sur les balises, soyez prudents et prenez soin de vos petites ailes ! Allez, gros bisous mes piafs, et a demain matin !",
+    "nb_mots": 87,
+    "duree_estimee_s": 40,
     "note": "Genere deterministiquement, style presentatrice Lola, limite au creneau 8h-12h au decollage de Colimacons (aucun appel a un service payant, aucune donnee inventee). Introduction, touche d'humour du jour, rappel securite et conclusion sont du texte fixe/tournant choisi par jour de l'annee ; seules les phrases de donnees meteo proviennent du bulletin AROME. Toute phrase dont la source etait indisponible a ete omise."
   }
 }
